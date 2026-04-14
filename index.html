@@ -8,253 +8,340 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
---primary:#1a6b5e;--primary-dark:#134f46;--primary-light:#e8f5f2;
---accent:#e8a020;--accent-light:#fef6e4;
---text:#1a1a1a;--text2:#555;--text3:#888;
---bg:#f8f9fa;--white:#fff;--border:#e0e0e0;
---shadow:0 2px 16px rgba(0,0,0,0.08);--shadow-lg:0 8px 40px rgba(0,0,0,0.12);
---radius:12px;--radius-sm:8px;--transition:0.25s ease
+  --primary:#1a6b5e;--primary-dark:#134f46;--primary-light:#e8f5f2;
+  --accent:#e8a020;--accent-light:#fef6e4;
+  --text:#1a1a1a;--text2:#555;--text3:#888;
+  --bg:#f8f9fa;--white:#fff;--border:#e0e0e0;
+  --shadow:0 2px 16px rgba(0,0,0,0.08);--shadow-lg:0 8px 40px rgba(0,0,0,0.13);
+  --radius:12px;--radius-sm:8px;--nav-h:60px;--transition:0.25s ease
 }
-body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--text);background:var(--bg);overflow-x:hidden}
-.page{display:none;min-height:100vh;animation:fadeIn 0.35s ease}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--text);background:var(--bg);overflow-x:hidden;font-size:16px}
+img{max-width:100%;display:block}
+
+/* ===== PAGE TRANSITIONS ===== */
+.page{display:none;min-height:100vh;animation:fadeIn .35s ease}
 .page.active{display:block}
-@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes spin{to{transform:rotate(360deg)}}
 
-/* NAV */
-nav{background:var(--white);border-bottom:1px solid var(--border);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;box-shadow:0 1px 8px rgba(0,0,0,0.06)}
-.nav-logo{font-size:22px;font-weight:700;color:var(--primary);letter-spacing:-0.5px;cursor:pointer}
+/* ===== NAVBAR ===== */
+nav{background:var(--white);border-bottom:1px solid var(--border);padding:0 4%;display:flex;align-items:center;justify-content:space-between;height:var(--nav-h);position:sticky;top:0;z-index:200;box-shadow:0 1px 8px rgba(0,0,0,0.06)}
+.nav-logo{font-size:clamp(18px,3vw,22px);font-weight:800;color:var(--primary);letter-spacing:-0.5px;cursor:pointer;white-space:nowrap}
 .nav-logo span{color:var(--accent)}
-.nav-links{display:flex;gap:8px;align-items:center}
-.nav-links a{padding:8px 14px;border-radius:var(--radius-sm);font-size:14px;font-weight:500;color:var(--text2);cursor:pointer;transition:all var(--transition);text-decoration:none}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a{padding:7px 12px;border-radius:var(--radius-sm);font-size:14px;font-weight:500;color:var(--text2);cursor:pointer;transition:all var(--transition);text-decoration:none;white-space:nowrap}
 .nav-links a:hover{color:var(--primary);background:var(--primary-light)}
-.nav-cta{background:var(--primary)!important;color:var(--white)!important;padding:8px 20px!important;border-radius:50px!important}
-.nav-cta:hover{background:var(--primary-dark)!important;transform:translateY(-1px)}
+.nav-cta{background:var(--primary)!important;color:var(--white)!important;padding:8px 18px!important;border-radius:50px!important}
+.nav-cta:hover{background:var(--primary-dark)!important;box-shadow:0 4px 14px rgba(26,107,94,0.3)!important}
 .nav-user{display:flex;align-items:center;gap:8px;cursor:pointer}
-.nav-avatar{width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.nav-avatar{width:34px;height:34px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+/* Hamburger */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;border:none;background:none}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:var(--white);border-bottom:1px solid var(--border);z-index:199;padding:12px 4%;flex-direction:column;gap:4px;box-shadow:var(--shadow)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:12px 14px;border-radius:var(--radius-sm);font-size:15px;font-weight:500;color:var(--text2);cursor:pointer;transition:background var(--transition)}
+.mobile-menu a:hover{background:var(--primary-light);color:var(--primary)}
 
-/* BUTTONS */
-.btn{padding:12px 28px;border-radius:50px;font-size:15px;font-weight:600;cursor:pointer;transition:all var(--transition);border:none;display:inline-flex;align-items:center;gap:8px}
+/* ===== BUTTONS ===== */
+.btn{padding:11px 26px;border-radius:50px;font-size:14px;font-weight:600;cursor:pointer;transition:all var(--transition);border:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1}
 .btn-primary{background:var(--primary);color:#fff}
-.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 6px 20px rgba(26,107,94,0.3)}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 6px 18px rgba(26,107,94,0.28)}
+.btn-primary:active{transform:translateY(0)}
 .btn-accent{background:var(--accent);color:#fff}
 .btn-accent:hover{background:#cc8c1a;transform:translateY(-2px)}
 .btn-outline{background:transparent;border:2px solid var(--primary);color:var(--primary)}
 .btn-outline:hover{background:var(--primary);color:#fff}
-.btn-sm{padding:8px 18px;font-size:13px}
-.btn-lg{padding:16px 40px;font-size:17px}
+.btn-sm{padding:7px 16px;font-size:13px}
+.btn-lg{padding:14px 36px;font-size:16px}
+.btn-full{width:100%}
 
-/* HERO */
-.hero{height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0d3d35 0%,#1a6b5e 50%,#1d7a6b 100%)}
-.hero-overlay{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80') center/cover;opacity:0.35}
-.hero-content{position:relative;text-align:center;color:#fff;max-width:800px;padding:0 20px;animation:slideUp 0.7s ease}
+/* ===== HERO ===== */
+.hero{height:100svh;min-height:500px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0d3d35 0%,#1a6b5e 60%,#1d7a6b 100%)}
+.hero-overlay{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80') center/cover;opacity:0.32}
+.hero-content{position:relative;text-align:center;color:#fff;width:100%;max-width:840px;padding:0 20px;animation:slideUp .7s ease}
 .hero-badge{display:inline-block;background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);padding:6px 18px;border-radius:50px;font-size:13px;margin-bottom:20px;border:1px solid rgba(255,255,255,0.2)}
-.hero h1{font-size:clamp(36px,6vw,72px);font-weight:800;line-height:1.1;margin-bottom:20px;letter-spacing:-1px}
-.hero p{font-size:18px;opacity:0.9;margin-bottom:40px;max-width:560px;margin-left:auto;margin-right:auto}
-.search-bar{background:var(--white);border-radius:var(--radius);padding:8px;display:flex;align-items:center;gap:8px;max-width:700px;margin:0 auto;box-shadow:var(--shadow-lg)}
-.search-bar input,.search-bar select{flex:1;padding:12px 16px;border:none;outline:none;font-size:14px;background:transparent;color:var(--text)}
-.search-bar .divider{width:1px;height:36px;background:var(--border)}
-.search-bar .btn{border-radius:var(--radius-sm);white-space:nowrap}
+.hero h1{font-size:clamp(28px,6vw,68px);font-weight:800;line-height:1.1;margin-bottom:16px;letter-spacing:-1px}
+.hero p{font-size:clamp(14px,2vw,18px);opacity:.9;margin-bottom:36px;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.6}
+.search-bar{background:var(--white);border-radius:var(--radius);padding:8px;display:flex;align-items:center;gap:6px;width:100%;max-width:740px;margin:0 auto;box-shadow:var(--shadow-lg);flex-wrap:wrap}
+.search-bar select,.search-bar input[type=date]{flex:1;min-width:120px;padding:10px 14px;border:none;outline:none;font-size:14px;background:transparent;color:var(--text);border-radius:var(--radius-sm)}
+.search-bar .divider{width:1px;height:32px;background:var(--border);flex-shrink:0}
+.search-bar .btn{border-radius:var(--radius-sm);flex-shrink:0;padding:10px 22px}
 
-/* SECTIONS */
-.section{padding:80px 5%}
+/* ===== SECTIONS ===== */
+.section{padding:clamp(40px,7vw,80px) 4%}
 .section-alt{background:var(--white)}
-.section-header{text-align:center;margin-bottom:56px}
-.section-header h2{font-size:clamp(24px,4vw,40px);font-weight:700;letter-spacing:-0.5px;margin-bottom:12px}
-.section-header p{font-size:16px;color:var(--text2);max-width:500px;margin:0 auto}
-.tag{display:inline-block;background:var(--primary-light);color:var(--primary);font-size:12px;font-weight:600;padding:4px 12px;border-radius:50px;margin-bottom:12px;letter-spacing:0.5px}
+.section-header{text-align:center;margin-bottom:clamp(32px,5vw,56px)}
+.section-header h2{font-size:clamp(22px,4vw,38px);font-weight:700;letter-spacing:-0.5px;margin-bottom:10px}
+.section-header p{font-size:clamp(14px,1.5vw,16px);color:var(--text2);max-width:480px;margin:0 auto;line-height:1.6}
+.tag{display:inline-block;background:var(--primary-light);color:var(--primary);font-size:11px;font-weight:700;padding:4px 12px;border-radius:50px;margin-bottom:12px;letter-spacing:.8px;text-transform:uppercase}
 
-/* CARDS */
-.grid-3{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
-.grid-4{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
-.card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:all var(--transition);cursor:pointer}
+/* ===== GRIDS ===== */
+.grid-auto{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
+.grid-dest{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+
+/* ===== PACKAGE CARDS ===== */
+.card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform var(--transition),box-shadow var(--transition);cursor:pointer}
 .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
-.card-img{width:100%;height:220px;object-fit:cover;transition:transform 0.5s ease}
+.card-img-wrap{overflow:hidden;height:210px;position:relative}
+.card-img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .card:hover .card-img{transform:scale(1.06)}
-.card-img-wrap{overflow:hidden;height:220px;position:relative}
 .card-badge{position:absolute;top:12px;right:12px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:50px}
-.card-body{padding:20px}
-.card-title{font-size:17px;font-weight:700;margin-bottom:6px}
-.card-meta{display:flex;align-items:center;gap:16px;font-size:13px;color:var(--text2);margin-bottom:14px}
-.stars{color:#f5a623;font-size:13px}
-.price{font-size:22px;font-weight:800;color:var(--primary)}
-.price span{font-size:13px;font-weight:400;color:var(--text3)}
+.card-body{padding:18px}
+.card-title{font-size:16px;font-weight:700;margin-bottom:6px;line-height:1.3}
+.card-meta{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--text2);margin-bottom:12px;flex-wrap:wrap}
+.stars{color:#f5a623;font-size:12px;letter-spacing:1px}
+.price{font-size:20px;font-weight:800;color:var(--primary)}
+.price span{font-size:12px;font-weight:400;color:var(--text3)}
 
-/* DESTINATION CARDS */
-.dest-card{border-radius:var(--radius);overflow:hidden;height:260px;position:relative;cursor:pointer}
-.dest-card img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s}
-.dest-card:hover img{transform:scale(1.08)}
-.dest-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 50%)}
-.dest-info{position:absolute;bottom:0;left:0;right:0;padding:20px;color:#fff}
-.dest-info h3{font-size:18px;font-weight:700}
-.dest-info p{font-size:13px;opacity:0.85}
+/* ===== DESTINATION CARDS ===== */
+.dest-card{border-radius:var(--radius);overflow:hidden;height:240px;position:relative;cursor:pointer}
+.dest-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.dest-card:hover img{transform:scale(1.07)}
+.dest-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6) 0%,transparent 55%)}
+.dest-info{position:absolute;bottom:0;left:0;right:0;padding:18px;color:#fff}
+.dest-info h3{font-size:16px;font-weight:700}
+.dest-info p{font-size:12px;opacity:.85;margin-top:2px}
 
-/* STATS */
-.stats-bar{background:var(--primary);color:#fff;padding:40px 5%;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px}
-.stat-item{text-align:center}
-.stat-item .num{font-size:36px;font-weight:800;display:block}
-.stat-item .lbl{font-size:14px;opacity:0.8}
+/* ===== STATS ===== */
+.stats-bar{background:var(--primary);color:#fff;padding:clamp(28px,5vw,44px) 4%;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:20px;text-align:center}
+.stat-item .num{font-size:clamp(26px,4vw,38px);font-weight:800;display:block}
+.stat-item .lbl{font-size:13px;opacity:.8}
 
-/* TESTIMONIALS */
-.testimonial-card{background:var(--white);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
-.testimonial-card blockquote{font-size:15px;color:var(--text2);line-height:1.7;margin-bottom:16px;font-style:italic}
+/* ===== TESTIMONIALS ===== */
+.testimonial-card{background:var(--white);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.testimonial-card blockquote{font-size:14px;color:var(--text2);line-height:1.75;margin-bottom:16px;font-style:italic}
 .t-author{display:flex;align-items:center;gap:12px}
-.t-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.t-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0}
 .t-name{font-size:14px;font-weight:600}
 .t-loc{font-size:12px;color:var(--text3)}
 
-/* FOOTER */
-footer{background:#0d2b26;color:rgba(255,255,255,0.8);padding:60px 5% 30px}
-.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;margin-bottom:40px}
-.footer-brand{font-size:22px;font-weight:700;color:#fff;margin-bottom:12px}
-.footer-link{display:block;font-size:14px;color:rgba(255,255,255,0.65);margin-bottom:8px;cursor:pointer;transition:color var(--transition);text-decoration:none}
+/* ===== FOOTER ===== */
+footer{background:#0d2b26;color:rgba(255,255,255,.8);padding:clamp(36px,6vw,60px) 4% 28px}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:clamp(24px,4vw,40px);margin-bottom:36px}
+.footer-brand{font-size:20px;font-weight:800;color:#fff;margin-bottom:10px}
+.footer-link{display:block;font-size:14px;color:rgba(255,255,255,.65);margin-bottom:8px;cursor:pointer;transition:color var(--transition)}
 .footer-link:hover{color:#fff}
-.footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:13px;flex-wrap:gap}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:18px;display:flex;justify-content:space-between;align-items:center;font-size:12px;flex-wrap:wrap;gap:8px}
 
-/* AUTH */
+/* ===== AUTH ===== */
 .auth-page{min-height:100vh;display:flex}
-.auth-left{flex:1;background:linear-gradient(135deg,#0d3d35,#1a6b5e);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:60px}
-.auth-left::after{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&q=80') center/cover;opacity:0.2}
+.auth-left{flex:0 0 45%;background:linear-gradient(135deg,#0d3d35,#1a6b5e);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:clamp(32px,5vw,60px)}
+.auth-left::after{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&q=80') center/cover;opacity:.18}
 .auth-left-content{position:relative;color:#fff}
-.auth-right{flex:1;display:flex;align-items:center;justify-content:center;padding:40px;background:var(--white)}
-.auth-form{width:100%;max-width:420px}
-.auth-form h2{font-size:28px;font-weight:700;margin-bottom:6px}
-.auth-form p{color:var(--text2);margin-bottom:32px}
-.form-group{margin-bottom:20px}
-.form-group label{display:block;font-size:14px;font-weight:600;margin-bottom:6px;color:var(--text)}
-.form-group input{width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px;transition:border-color var(--transition);outline:none}
-.form-group input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,107,94,0.12)}
-.form-group input.error{border-color:#e74c3c}
-.error-msg{color:#e74c3c;font-size:13px;margin-top:6px}
-.switch-auth{margin-top:24px;text-align:center;font-size:14px;color:var(--text2)}
+.auth-right{flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(24px,4vw,40px);background:var(--white);overflow-y:auto}
+.auth-form{width:100%;max-width:400px}
+.auth-form h2{font-size:clamp(22px,3vw,28px);font-weight:700;margin-bottom:6px}
+.auth-form>p{color:var(--text2);margin-bottom:28px;font-size:14px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.form-group input{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px;transition:border-color var(--transition);outline:none}
+.form-group input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,107,94,.1)}
+.error-msg{color:#e74c3c;font-size:12px;margin-top:5px;display:none}
+.switch-auth{margin-top:20px;text-align:center;font-size:14px;color:var(--text2)}
 .switch-auth a{color:var(--primary);font-weight:600;cursor:pointer}
+.demo-hint{margin-top:14px;padding:11px 14px;background:var(--primary-light);border-radius:var(--radius-sm);font-size:13px;color:var(--text2)}
 
-/* BOOKING FLOW */
-.booking-flow{background:var(--bg);min-height:100vh;padding:40px 5%}
-.flow-steps{display:flex;justify-content:center;gap:0;margin-bottom:48px;position:relative;flex-wrap:wrap}
-.step-item{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;max-width:140px;position:relative}
-.step-item::after{content:'';position:absolute;top:18px;left:50%;width:100%;height:2px;background:var(--border);z-index:0}
+/* ===== BOOKING FLOW ===== */
+.booking-flow{background:var(--bg);min-height:calc(100vh - var(--nav-h));padding:clamp(24px,4vw,44px) 4%}
+.flow-steps{display:flex;justify-content:center;margin-bottom:clamp(28px,4vw,48px);position:relative;overflow-x:auto;padding-bottom:4px}
+.step-item{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;max-width:130px;min-width:70px;position:relative}
+.step-item::after{content:'';position:absolute;top:17px;left:50%;width:100%;height:2px;background:var(--border);z-index:0}
 .step-item:last-child::after{display:none}
-.step-num{width:36px;height:36px;border-radius:50%;background:var(--border);color:var(--text3);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;position:relative;z-index:1;transition:all var(--transition)}
-.step-item.active .step-num{background:var(--primary);color:#fff}
-.step-item.done .step-num{background:var(--primary);color:#fff}
-.step-label{font-size:12px;color:var(--text3);text-align:center}
+.step-num{width:34px;height:34px;border-radius:50%;background:var(--border);color:var(--text3);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;position:relative;z-index:1;transition:all var(--transition)}
+.step-item.active .step-num,.step-item.done .step-num{background:var(--primary);color:#fff}
+.step-label{font-size:11px;color:var(--text3);text-align:center}
 .step-item.active .step-label{color:var(--primary);font-weight:600}
-.booking-card{background:var(--white);border-radius:var(--radius);padding:40px;box-shadow:var(--shadow);max-width:700px;margin:0 auto}
-.booking-card h3{font-size:22px;font-weight:700;margin-bottom:24px}
-.date-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.traveler-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.traveler-row input{flex:1}
-.pkg-summary{background:var(--primary-light);border-radius:var(--radius-sm);padding:20px;margin-bottom:24px}
-.pkg-summary h4{color:var(--primary);font-size:16px;font-weight:700;margin-bottom:12px}
-.pkg-row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
-.pkg-row.total{font-weight:700;font-size:16px;border-top:1px solid rgba(26,107,94,0.2);padding-top:8px;margin-top:8px}
-.payment-methods{display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap}
-.payment-opt{flex:1;min-width:120px;border:2px solid var(--border);border-radius:var(--radius-sm);padding:14px;text-align:center;cursor:pointer;transition:all var(--transition);font-size:13px;font-weight:600}
+.booking-card{background:var(--white);border-radius:var(--radius);padding:clamp(20px,4vw,36px);box-shadow:var(--shadow);max-width:680px;margin:0 auto}
+.booking-card h3{font-size:clamp(17px,2.5vw,22px);font-weight:700;margin-bottom:22px}
+.date-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.pkg-summary{background:var(--primary-light);border-radius:var(--radius-sm);padding:18px;margin-bottom:20px}
+.pkg-summary h4{color:var(--primary);font-size:15px;font-weight:700;margin-bottom:10px}
+.pkg-row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:7px}
+.pkg-row.total{font-weight:700;font-size:15px;border-top:1px solid rgba(26,107,94,.2);padding-top:8px;margin-top:8px}
+.payment-methods{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.payment-opt{flex:1;min-width:100px;border:2px solid var(--border);border-radius:var(--radius-sm);padding:12px;text-align:center;cursor:pointer;transition:all var(--transition);font-size:13px;font-weight:600}
 .payment-opt.selected{border-color:var(--primary);background:var(--primary-light);color:var(--primary)}
-.card-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.field-full{grid-column:1/-1}
+.field-input{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px;outline:none}
+.field-input:focus{border-color:var(--primary)}
 
-/* CONFIRMATION */
-.confirm-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px;background:var(--bg)}
-.confirm-card{background:var(--white);border-radius:var(--radius);padding:48px;max-width:580px;width:100%;box-shadow:var(--shadow-lg);text-align:center}
-.confirm-icon{width:80px;height:80px;background:var(--primary-light);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;animation:pulse 2s infinite}
+/* ===== CONFIRMATION ===== */
+.confirm-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 4%;background:var(--bg)}
+.confirm-card{background:var(--white);border-radius:var(--radius);padding:clamp(28px,5vw,48px);max-width:560px;width:100%;box-shadow:var(--shadow-lg);text-align:center}
+.confirm-icon{width:76px;height:76px;background:var(--primary-light);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;animation:pulse 2s infinite}
 .confirm-icon svg{fill:none;stroke:var(--primary);stroke-width:2.5}
-.confirm-id{background:var(--bg);border-radius:var(--radius-sm);padding:16px;margin:20px 0;font-family:monospace;font-size:20px;font-weight:700;color:var(--primary);letter-spacing:2px}
-.confirm-detail-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
+.confirm-id{background:var(--bg);border-radius:var(--radius-sm);padding:14px;margin:18px 0;font-family:monospace;font-size:clamp(16px,3vw,20px);font-weight:700;color:var(--primary);letter-spacing:2px}
+.confirm-detail-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px;gap:12px}
+.confirm-detail-row strong{text-align:right}
 .confirm-detail-row:last-child{border-bottom:none}
 
-/* DASHBOARD */
-.dashboard{display:flex;min-height:100vh}
-.sidebar{width:260px;background:var(--primary-dark);color:#fff;padding:0;flex-shrink:0;transition:all var(--transition)}
-.sidebar-logo{padding:20px 24px;font-size:20px;font-weight:700;border-bottom:1px solid rgba(255,255,255,0.1)}
+/* ===== ADMIN DASHBOARD ===== */
+.dashboard{display:flex;min-height:100vh;position:relative}
+.sidebar{width:240px;background:var(--primary-dark);color:#fff;padding:0;flex-shrink:0;transition:transform var(--transition);z-index:150}
+.sidebar-logo{padding:18px 20px;font-size:19px;font-weight:700;border-bottom:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:space-between}
 .sidebar-logo span{color:var(--accent)}
-.sidebar-nav{padding:16px 12px}
-.sidebar-section{font-size:11px;font-weight:600;opacity:0.5;padding:16px 12px 8px;letter-spacing:1px;text-transform:uppercase}
-.sidebar-link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-sm);font-size:14px;color:rgba(255,255,255,0.8);cursor:pointer;transition:all var(--transition);margin-bottom:2px}
-.sidebar-link:hover,.sidebar-link.active{background:rgba(255,255,255,0.12);color:#fff}
-.sidebar-link svg{opacity:0.8}
-.main-content{flex:1;overflow:auto;background:var(--bg)}
-.dash-header{background:var(--white);padding:20px 32px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
-.dash-header h1{font-size:20px;font-weight:700}
-.dash-body{padding:32px}
-.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-bottom:32px}
-.metric-card{background:var(--white);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
-.metric-card .m-label{font-size:13px;color:var(--text3);margin-bottom:8px;font-weight:500}
-.metric-card .m-value{font-size:32px;font-weight:800;color:var(--text)}
-.metric-card .m-change{font-size:13px;margin-top:6px}
-.m-change.up{color:#27ae60}
-.m-change.down{color:#e74c3c}
-.chart-grid{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-bottom:32px}
-.chart-card{background:var(--white);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
-.chart-card h3{font-size:16px;font-weight:700;margin-bottom:20px}
-.table-card{background:var(--white);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-bottom:24px}
-.table-card h3{font-size:16px;font-weight:700;margin-bottom:16px}
-table{width:100%;border-collapse:collapse}
-th{text-align:left;font-size:12px;font-weight:600;color:var(--text3);padding:8px 12px;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:0.5px}
-td{padding:12px;font-size:14px;border-bottom:1px solid var(--border)}
+.sidebar-close{display:none;background:none;border:none;color:#fff;cursor:pointer;padding:4px}
+.sidebar-nav{padding:12px 10px;overflow-y:auto;height:calc(100vh - 57px)}
+.sidebar-section{font-size:10px;font-weight:700;opacity:.45;padding:14px 10px 6px;letter-spacing:1px;text-transform:uppercase}
+.sidebar-link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-sm);font-size:13px;color:rgba(255,255,255,.8);cursor:pointer;transition:all var(--transition);margin-bottom:2px}
+.sidebar-link:hover,.sidebar-link.active{background:rgba(255,255,255,.12);color:#fff}
+.main-content{flex:1;overflow:auto;background:var(--bg);min-width:0}
+.dash-header{background:var(--white);padding:14px clamp(16px,3vw,28px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:100}
+.dash-header h1{font-size:clamp(16px,2.5vw,20px);font-weight:700}
+.menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;color:var(--text)}
+.dash-body{padding:clamp(16px,3vw,28px)}
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-bottom:26px}
+.metric-card{background:var(--white);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.m-label{font-size:12px;color:var(--text3);margin-bottom:7px;font-weight:500}
+.m-value{font-size:clamp(22px,3vw,30px);font-weight:800;color:var(--text)}
+.m-change{font-size:12px;margin-top:5px}
+.m-change.up{color:#27ae60}.m-change.down{color:#e74c3c}
+.chart-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;margin-bottom:24px}
+.chart-card{background:var(--white);border-radius:var(--radius);padding:clamp(16px,2.5vw,22px);box-shadow:var(--shadow)}
+.chart-card h3{font-size:15px;font-weight:700;margin-bottom:16px}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.table-card{background:var(--white);border-radius:var(--radius);padding:clamp(16px,2.5vw,22px);box-shadow:var(--shadow);margin-bottom:22px}
+.table-card h3{font-size:15px;font-weight:700;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th{text-align:left;font-size:11px;font-weight:600;color:var(--text3);padding:8px 10px;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+td{padding:11px 10px;font-size:13px;border-bottom:1px solid var(--border);white-space:nowrap}
 tr:last-child td{border-bottom:none}
-.badge{display:inline-block;padding:3px 10px;border-radius:50px;font-size:11px;font-weight:600}
+.badge{display:inline-block;padding:3px 9px;border-radius:50px;font-size:11px;font-weight:600}
 .badge-success{background:#e8f8f0;color:#27ae60}
 .badge-warning{background:#fef3e2;color:#e67e22}
 .badge-danger{background:#fde8e8;color:#e74c3c}
 .badge-info{background:#e8f4fd;color:#2980b9}
 
-/* PACKAGE DETAIL */
-.pkg-hero{height:480px;position:relative}
+/* ===== PACKAGE DETAIL ===== */
+.pkg-hero{height:clamp(280px,45vw,460px);position:relative}
 .pkg-hero img{width:100%;height:100%;object-fit:cover}
-.pkg-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.7) 0%,transparent 50%)}
-.pkg-hero-info{position:absolute;bottom:0;left:0;right:0;padding:40px 5%;color:#fff}
-.pkg-hero-info h1{font-size:clamp(28px,4vw,48px);font-weight:800;margin-bottom:8px}
-.itinerary-day{border-left:3px solid var(--primary);padding:0 0 28px 24px;position:relative}
-.itinerary-day::before{content:attr(data-day);position:absolute;left:-14px;top:0;width:28px;height:28px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.pkg-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.68) 0%,transparent 55%)}
+.pkg-hero-info{position:absolute;bottom:0;left:0;right:0;padding:clamp(20px,4vw,40px) 4%;color:#fff}
+.pkg-hero-info h1{font-size:clamp(22px,4vw,44px);font-weight:800;margin-bottom:8px}
+.pkg-detail-layout{padding:clamp(24px,4vw,40px) 4%;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(20px,3vw,36px);max-width:1300px;margin:0 auto}
+.itinerary-day{border-left:3px solid var(--primary);padding:0 0 24px 22px;position:relative}
+.itinerary-day::before{content:attr(data-day);position:absolute;left:-14px;top:0;width:27px;height:27px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;line-height:1}
 .itinerary-day:last-child{padding-bottom:0}
-.itinerary-day h4{font-size:16px;font-weight:700;margin-bottom:6px;color:var(--primary)}
-.inc-list li{padding:6px 0;font-size:14px;color:var(--text2);border-bottom:1px solid var(--border);list-style:none;display:flex;gap:8px;align-items:center}
-.inc-list li::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--primary);flex-shrink:0}
+.itinerary-day h4{font-size:15px;font-weight:700;margin-bottom:5px;color:var(--primary)}
+.inc-list{list-style:none}
+.inc-list li{padding:6px 0;font-size:14px;color:var(--text2);border-bottom:1px solid var(--border);display:flex;gap:8px;align-items:flex-start}
+.inc-list li::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--primary);flex-shrink:0;margin-top:4px}
 .excl-list li::before{background:#e74c3c!important}
-.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-radius:var(--radius);overflow:hidden}
-.gallery-grid img{width:100%;height:120px;object-fit:cover}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;border-radius:var(--radius);overflow:hidden}
+.gallery-grid img{width:100%;height:100px;object-fit:cover}
+.sticky-book{background:var(--white);border-radius:var(--radius);padding:clamp(18px,2.5vw,26px);box-shadow:var(--shadow);position:sticky;top:calc(var(--nav-h) + 16px)}
 
-/* CONTACT / ABOUT */
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-.contact-form input,.contact-form textarea,.contact-form select{width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px;margin-bottom:16px;outline:none;font-family:inherit}
-.contact-form input:focus,.contact-form textarea:focus{border-color:var(--primary)}
-.contact-form textarea{height:120px;resize:vertical}
-.about-values{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
-.value-card{background:var(--white);border-radius:var(--radius);padding:28px;text-align:center;box-shadow:var(--shadow)}
-.value-icon{width:56px;height:56px;background:var(--primary-light);border-radius:var(--radius-sm);margin:0 auto 16px;display:flex;align-items:center;justify-content:center}
-
-/* USER DASHBOARD */
-.user-dash-grid{display:grid;grid-template-columns:280px 1fr;gap:28px;padding:28px 5%;min-height:calc(100vh - 64px);align-items:start}
+/* ===== USER DASHBOARD ===== */
+.user-dash-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;padding:clamp(16px,3vw,28px) 4%;min-height:calc(100vh - var(--nav-h));align-items:start}
 .user-sidebar{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-.user-profile-box{padding:24px;text-align:center;background:linear-gradient(135deg,var(--primary),var(--primary-dark))}
-.user-avatar{width:72px;height:72px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;margin:0 auto 12px}
-.user-profile-box h3{color:#fff;font-size:17px}
-.user-profile-box p{color:rgba(255,255,255,0.75);font-size:13px}
-.user-nav{padding:12px}
-.user-nav-link{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:var(--radius-sm);font-size:14px;color:var(--text2);cursor:pointer;transition:all var(--transition);margin-bottom:2px}
+.user-profile-box{padding:clamp(18px,3vw,24px);text-align:center;background:linear-gradient(135deg,var(--primary),var(--primary-dark))}
+.user-avatar{width:64px;height:64px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;margin:0 auto 10px}
+.user-profile-box h3{color:#fff;font-size:16px}
+.user-profile-box p{color:rgba(255,255,255,.75);font-size:12px}
+.user-nav{padding:10px}
+.user-nav-link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-sm);font-size:14px;color:var(--text2);cursor:pointer;transition:all var(--transition);margin-bottom:2px}
 .user-nav-link:hover,.user-nav-link.active{background:var(--primary-light);color:var(--primary);font-weight:600}
-.trip-card{background:var(--white);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);display:flex;gap:16px;margin-bottom:16px;transition:all var(--transition)}
+.trip-card{background:var(--white);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);display:flex;gap:14px;margin-bottom:14px;transition:box-shadow var(--transition);align-items:flex-start}
 .trip-card:hover{box-shadow:var(--shadow-lg)}
-.trip-card img{width:90px;height:72px;border-radius:var(--radius-sm);object-fit:cover;flex-shrink:0}
-.trip-info h4{font-size:15px;font-weight:700;margin-bottom:4px}
-.trip-info p{font-size:13px;color:var(--text2);margin-bottom:6px}
+.trip-card img{width:80px;height:68px;border-radius:var(--radius-sm);object-fit:cover;flex-shrink:0}
+.trip-info h4{font-size:14px;font-weight:700;margin-bottom:3px}
+.trip-info p{font-size:12px;color:var(--text2);margin-bottom:4px}
 
-/* TOAST */
-.toast{position:fixed;bottom:30px;right:30px;background:var(--primary);color:#fff;padding:14px 24px;border-radius:var(--radius);box-shadow:var(--shadow-lg);font-size:14px;z-index:9999;transform:translateX(200px);opacity:0;transition:all 0.4s ease}
+/* ===== CONTACT/ABOUT ===== */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(24px,4vw,48px);align-items:start}
+.contact-form input,.contact-form textarea,.contact-form select{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px;margin-bottom:14px;outline:none;font-family:inherit;transition:border-color var(--transition)}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--primary)}
+.contact-form textarea{height:110px;resize:vertical}
+.contact-form .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.about-values{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.value-card{background:var(--white);border-radius:var(--radius);padding:clamp(20px,3vw,28px);text-align:center;box-shadow:var(--shadow);transition:transform var(--transition)}
+.value-card:hover{transform:translateY(-4px)}
+.value-icon{width:52px;height:52px;background:var(--primary-light);border-radius:var(--radius-sm);margin:0 auto 14px;display:flex;align-items:center;justify-content:center}
+
+/* ===== PAGE BANNERS ===== */
+.page-banner{background:linear-gradient(135deg,var(--primary-dark),var(--primary));padding:clamp(48px,8vw,80px) 4% clamp(36px,6vw,60px);color:#fff;text-align:center}
+.page-banner h1{font-size:clamp(26px,5vw,52px);font-weight:800;margin-bottom:10px}
+.page-banner p{font-size:clamp(14px,1.8vw,17px);opacity:.85;max-width:520px;margin:0 auto}
+
+/* ===== TOAST ===== */
+.toast{position:fixed;bottom:clamp(16px,3vw,28px);right:clamp(16px,3vw,28px);background:var(--primary);color:#fff;padding:13px 22px;border-radius:var(--radius);box-shadow:var(--shadow-lg);font-size:14px;z-index:9999;transform:translateX(200%);opacity:0;transition:all .4s cubic-bezier(.34,1.56,.64,1);max-width:calc(100vw - 32px)}
 .toast.show{transform:translateX(0);opacity:1}
 
-/* MOBILE */
+/* ===== OVERLAY (mobile sidebar) ===== */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:140}
+.overlay.open{display:block}
+
+/* ===========================
+   RESPONSIVE BREAKPOINTS
+   =========================== */
+
+/* Tablet & small desktop */
+@media(max-width:1024px){
+  .chart-grid{grid-template-columns:1fr}
+  .pkg-detail-layout{grid-template-columns:1fr}
+  .sticky-book{position:static}
+  .user-dash-layout{grid-template-columns:1fr}
+  .user-sidebar{display:none}/* replaced by tabs on mobile */
+}
+
+/* Tablet */
 @media(max-width:768px){
-.nav-links a:not(.nav-cta){display:none}
-.chart-grid{grid-template-columns:1fr}
-.contact-grid{grid-template-columns:1fr}
-.date-grid{grid-template-columns:1fr}
-.user-dash-grid{grid-template-columns:1fr}
-.auth-left{display:none}
-.card-fields{grid-template-columns:1fr}
+  :root{--nav-h:56px}
+  .hamburger{display:flex}
+  .nav-links .nav-link-hide{display:none}
+  /* keep only cta and user in nav */
+  .dashboard .sidebar{position:fixed;left:0;top:0;height:100vh;transform:translateX(-100%)}
+  .dashboard .sidebar.open{transform:translateX(0)}
+  .menu-toggle{display:block}
+  .auth-left{display:none}
+  .hero h1{font-size:clamp(26px,7vw,44px)}
+  .search-bar{flex-direction:column;gap:8px;padding:12px}
+  .search-bar .divider{display:none}
+  .search-bar select,.search-bar input[type=date]{width:100%;min-width:0}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery-grid img{height:90px}
+  .flow-steps{gap:0}
+  .step-label{font-size:10px}
+  .trip-card{flex-direction:column}
+  .trip-card img{width:100%;height:160px}
+  .user-dash-layout{grid-template-columns:1fr}
+}
+
+/* Mobile */
+@media(max-width:480px){
+  .section{padding:36px 4%}
+  .nav-links a:not(.nav-cta):not(.nav-user-wrapper){display:none}
+  .grid-auto{grid-template-columns:1fr}
+  .grid-dest{grid-template-columns:1fr}
+  .stats-bar{grid-template-columns:repeat(2,1fr)}
+  .about-values{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .card-img-wrap{height:180px}
+  .booking-card{padding:18px}
+  .confirm-card{padding:24px 16px}
+  .metric-grid{grid-template-columns:repeat(2,1fr)}
+  .payment-methods{flex-direction:column}
+  .payment-opt{min-width:100%}
+  .pkg-hero{height:220px}
+  .gallery-grid{grid-template-columns:repeat(3,1fr)}
+  .gallery-grid img{height:72px}
+  .flow-steps{justify-content:flex-start}
+}
+
+/* Very small screens */
+@media(max-width:360px){
+  .stats-bar{grid-template-columns:1fr}
+  .metric-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -264,19 +351,34 @@ tr:last-child td{border-bottom:none}
 <nav id="mainNav" style="display:none">
   <div class="nav-logo" onclick="nav('home')">Affo<span>be</span></div>
   <div class="nav-links">
-    <a onclick="nav('home')">Home</a>
-    <a onclick="nav('destinations')">Destinations</a>
-    <a onclick="nav('packages')">Packages</a>
-    <a onclick="nav('about')">About</a>
-    <a onclick="nav('contact')">Contact</a>
+    <a class="nav-link-hide" onclick="nav('home')">Home</a>
+    <a class="nav-link-hide" onclick="nav('destinations')">Destinations</a>
+    <a class="nav-link-hide" onclick="nav('packages')">Packages</a>
+    <a class="nav-link-hide" onclick="nav('about')">About</a>
+    <a class="nav-link-hide" onclick="nav('contact')">Contact</a>
     <a id="loginBtn" onclick="nav('login')" class="nav-cta">Login</a>
-    <div id="userBtn" style="display:none" class="nav-user" onclick="nav('userDash')">
+    <div id="userBtn" style="display:none" class="nav-user nav-user-wrapper" onclick="nav('userDash')">
       <div class="nav-avatar" id="userInitials">RK</div>
     </div>
   </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
-<!-- HOME PAGE -->
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="mNav('home')">Home</a>
+  <a onclick="mNav('destinations')">Destinations</a>
+  <a onclick="mNav('packages')">Packages</a>
+  <a onclick="mNav('about')">About</a>
+  <a onclick="mNav('contact')">Contact</a>
+  <a id="mLoginBtn" onclick="mNav('login')">Login</a>
+  <a id="mUserBtn" style="display:none" onclick="mNav('userDash')">My Account</a>
+  <a onclick="mNav('adminLogin')" style="color:var(--text3);font-size:13px">Admin Login</a>
+</div>
+
+<!-- ==================== HOME ==================== -->
 <div id="page-home" class="page">
   <div class="hero">
     <div class="hero-bg"></div>
@@ -286,74 +388,35 @@ tr:last-child td{border-bottom:none}
       <h1>Discover Your Perfect Journey</h1>
       <p>Curated travel experiences to the world's most breathtaking destinations. Book your dream trip today.</p>
       <div class="search-bar">
-        <select style="flex:1;border:none;outline:none;font-size:14px;background:transparent">
+        <select style="flex:1;border:none;outline:none;font-size:14px;background:transparent;color:var(--text)">
           <option>Where do you want to go?</option>
-          <option>Bali, Indonesia</option>
-          <option>Paris, France</option>
-          <option>Santorini, Greece</option>
-          <option>Kyoto, Japan</option>
-          <option>Maldives</option>
-          <option>Dubai, UAE</option>
+          <option>Bali, Indonesia</option><option>Paris, France</option>
+          <option>Santorini, Greece</option><option>Kyoto, Japan</option>
+          <option>Maldives</option><option>Dubai, UAE</option>
         </select>
         <div class="divider"></div>
-        <input type="date" style="flex:0.7">
+        <input type="date" style="flex:0.7;border:none;outline:none;font-size:14px;background:transparent;color:var(--text)">
         <div class="divider"></div>
-        <select style="flex:0.5;border:none;outline:none;font-size:14px;background:transparent">
-          <option>2 Travelers</option>
-          <option>1 Traveler</option>
-          <option>3 Travelers</option>
-          <option>4+ Travelers</option>
+        <select style="flex:0.5;border:none;outline:none;font-size:14px;background:transparent;color:var(--text)">
+          <option>2 Travelers</option><option>1 Traveler</option>
+          <option>3 Travelers</option><option>4+ Travelers</option>
         </select>
         <button class="btn btn-primary" onclick="nav('packages')">Search</button>
       </div>
     </div>
   </div>
 
-  <!-- POPULAR DESTINATIONS -->
   <div class="section">
-    <div class="section-header">
-      <div class="tag">TOP PICKS</div>
-      <h2>Popular Destinations</h2>
-      <p>Explore our most-loved destinations handpicked by travel experts</p>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px">
-      <div class="dest-card" onclick="nav('packages')">
-        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80" alt="Bali">
-        <div class="dest-overlay"></div>
-        <div class="dest-info"><h3>Bali, Indonesia</h3><p>From INR 45,000 / person</p></div>
-      </div>
-      <div class="dest-card" onclick="nav('packages')">
-        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80" alt="Paris">
-        <div class="dest-overlay"></div>
-        <div class="dest-info"><h3>Paris, France</h3><p>From INR 1,20,000 / person</p></div>
-      </div>
-      <div class="dest-card" onclick="nav('packages')">
-        <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600&q=80" alt="Santorini">
-        <div class="dest-overlay"></div>
-        <div class="dest-info"><h3>Santorini, Greece</h3><p>From INR 95,000 / person</p></div>
-      </div>
-      <div class="dest-card" onclick="nav('packages')">
-        <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80" alt="Kyoto">
-        <div class="dest-overlay"></div>
-        <div class="dest-info"><h3>Kyoto, Japan</h3><p>From INR 1,10,000 / person</p></div>
-      </div>
-    </div>
+    <div class="section-header"><div class="tag">TOP PICKS</div><h2>Popular Destinations</h2><p>Explore our most-loved destinations handpicked by travel experts</p></div>
+    <div class="grid-dest" id="homeDestGrid"></div>
   </div>
 
-  <!-- FEATURED PACKAGES -->
   <div class="section section-alt">
-    <div class="section-header">
-      <div class="tag">FEATURED</div>
-      <h2>Best Travel Packages</h2>
-      <p>All-inclusive packages with flights, hotels, meals and guided tours</p>
-    </div>
-    <div class="grid-3" id="homePkgGrid"></div>
-    <div style="text-align:center;margin-top:36px">
-      <button class="btn btn-outline" onclick="nav('packages')">View All Packages</button>
-    </div>
+    <div class="section-header"><div class="tag">FEATURED</div><h2>Best Travel Packages</h2><p>All-inclusive packages with flights, hotels, meals and guided tours</p></div>
+    <div class="grid-auto" id="homePkgGrid"></div>
+    <div style="text-align:center;margin-top:32px"><button class="btn btn-outline" onclick="nav('packages')">View All Packages</button></div>
   </div>
 
-  <!-- STATS -->
   <div class="stats-bar">
     <div class="stat-item"><span class="num">50,000+</span><span class="lbl">Happy Travelers</span></div>
     <div class="stat-item"><span class="num">120+</span><span class="lbl">Destinations</span></div>
@@ -361,213 +424,122 @@ tr:last-child td{border-bottom:none}
     <div class="stat-item"><span class="num">15 Yrs</span><span class="lbl">Experience</span></div>
   </div>
 
-  <!-- WHY CHOOSE -->
   <div class="section">
-    <div class="section-header">
-      <div class="tag">WHY AFFOBE</div>
-      <h2>Travel Smarter with Us</h2>
-    </div>
+    <div class="section-header"><div class="tag">WHY AFFOBE</div><h2>Travel Smarter with Us</h2></div>
     <div class="about-values">
-      <div class="value-card">
-        <div class="value-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
-        <h3 style="font-size:16px;font-weight:700;margin-bottom:8px">Best Price Guarantee</h3>
-        <p style="font-size:14px;color:var(--text2)">We match any price. Book with confidence knowing you're getting the best deal.</p>
-      </div>
-      <div class="value-card">
-        <div class="value-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg></div>
-        <h3 style="font-size:16px;font-weight:700;margin-bottom:8px">24/7 Support</h3>
-        <p style="font-size:14px;color:var(--text2)">Round-the-clock assistance wherever you are in the world.</p>
-      </div>
-      <div class="value-card">
-        <div class="value-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg></div>
-        <h3 style="font-size:16px;font-weight:700;margin-bottom:8px">Flexible Booking</h3>
-        <p style="font-size:14px;color:var(--text2)">Free cancellation on most packages. Change dates with zero hassle.</p>
-      </div>
-      <div class="value-card">
-        <div class="value-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg></div>
-        <h3 style="font-size:16px;font-weight:700;margin-bottom:8px">Secure Payments</h3>
-        <p style="font-size:14px;color:var(--text2)">Bank-grade encryption on all transactions. Your money is safe with us.</p>
-      </div>
+      <div class="value-card"><div class="value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><h3 style="font-size:15px;font-weight:700;margin-bottom:7px">Best Price Guarantee</h3><p style="font-size:13px;color:var(--text2)">We match any price. Book with confidence knowing you're getting the best deal available.</p></div>
+      <div class="value-card"><div class="value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg></div><h3 style="font-size:15px;font-weight:700;margin-bottom:7px">24/7 Support</h3><p style="font-size:13px;color:var(--text2)">Round-the-clock assistance wherever you are in the world, in any time zone.</p></div>
+      <div class="value-card"><div class="value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg></div><h3 style="font-size:15px;font-weight:700;margin-bottom:7px">Flexible Booking</h3><p style="font-size:13px;color:var(--text2)">Free cancellation on most packages. Change your dates with zero hassle.</p></div>
+      <div class="value-card"><div class="value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg></div><h3 style="font-size:15px;font-weight:700;margin-bottom:7px">Secure Payments</h3><p style="font-size:13px;color:var(--text2)">Bank-grade encryption on all transactions. Your money is always safe with us.</p></div>
     </div>
   </div>
 
-  <!-- TESTIMONIALS -->
   <div class="section section-alt">
-    <div class="section-header">
-      <div class="tag">REVIEWS</div>
-      <h2>What Our Travelers Say</h2>
-    </div>
-    <div class="grid-3">
-      <div class="testimonial-card">
-        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <blockquote style="margin-top:12px">"The Bali trip was absolutely magical. Every detail was taken care of — from airport pickup to the hotel. Will definitely book again!"</blockquote>
-        <div class="t-author">
-          <img class="t-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Priya">
-          <div><div class="t-name">Priya Sharma</div><div class="t-loc">Mumbai, India</div></div>
-        </div>
-      </div>
-      <div class="testimonial-card">
-        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <blockquote style="margin-top:12px">"Affobe made our honeymoon in Santorini absolutely unforgettable. The itinerary was perfect, the guides were exceptional."</blockquote>
-        <div class="t-author">
-          <img class="t-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Rahul">
-          <div><div class="t-name">Rahul & Anjali Verma</div><div class="t-loc">Delhi, India</div></div>
-        </div>
-      </div>
-      <div class="testimonial-card">
-        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <blockquote style="margin-top:12px">"Best travel agency I've used in 20 years of travel. Their Japan package covered everything beautifully. Highly recommended!"</blockquote>
-        <div class="t-author">
-          <img class="t-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Sarah">
-          <div><div class="t-name">Sarah Johnson</div><div class="t-loc">London, UK</div></div>
-        </div>
-      </div>
+    <div class="section-header"><div class="tag">REVIEWS</div><h2>What Our Travelers Say</h2></div>
+    <div class="grid-auto">
+      <div class="testimonial-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote style="margin-top:10px">"The Bali trip was absolutely magical. Every detail was taken care of — from airport pickup to the hotel. Will definitely book again!"</blockquote><div class="t-author"><img class="t-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Priya"><div><div class="t-name">Priya Sharma</div><div class="t-loc">Mumbai, India</div></div></div></div>
+      <div class="testimonial-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote style="margin-top:10px">"Affobe made our honeymoon in Santorini absolutely unforgettable. The itinerary was perfect, the guides were exceptional throughout."</blockquote><div class="t-author"><img class="t-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Rahul"><div><div class="t-name">Rahul &amp; Anjali Verma</div><div class="t-loc">Delhi, India</div></div></div></div>
+      <div class="testimonial-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote style="margin-top:10px">"Best travel agency I've used in 20 years of travel. Their Japan package covered everything beautifully. Highly recommended!"</blockquote><div class="t-author"><img class="t-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Sarah"><div><div class="t-name">Sarah Johnson</div><div class="t-loc">London, UK</div></div></div></div>
     </div>
   </div>
 
   <footer>
     <div class="footer-grid">
-      <div>
-        <div class="footer-brand">Affo<span style="color:var(--accent)">be</span></div>
-        <p style="font-size:14px;line-height:1.7;margin-bottom:16px">Your trusted travel companion for over 15 years. Turning dream destinations into unforgettable realities.</p>
-      </div>
-      <div>
-        <p style="font-weight:600;margin-bottom:16px;color:#fff">Explore</p>
-        <a class="footer-link" onclick="nav('home')">Home</a>
-        <a class="footer-link" onclick="nav('destinations')">Destinations</a>
-        <a class="footer-link" onclick="nav('packages')">Packages</a>
-        <a class="footer-link" onclick="nav('about')">About Us</a>
-      </div>
-      <div>
-        <p style="font-weight:600;margin-bottom:16px;color:#fff">Support</p>
-        <a class="footer-link" onclick="nav('contact')">Contact Us</a>
-        <a class="footer-link" onclick="nav('login')">My Account</a>
-        <a class="footer-link">FAQs</a>
-        <a class="footer-link">Privacy Policy</a>
-      </div>
-      <div>
-        <p style="font-weight:600;margin-bottom:16px;color:#fff">Contact</p>
-        <p style="font-size:14px;margin-bottom:8px">info@affobe.travel</p>
-        <p style="font-size:14px;margin-bottom:8px">+91 98765 43210</p>
-        <p style="font-size:14px">New Delhi, India</p>
-      </div>
+      <div><div class="footer-brand">Affo<span style="color:var(--accent)">be</span></div><p style="font-size:14px;line-height:1.7">Your trusted travel companion for over 15 years. Turning dream destinations into unforgettable realities.</p></div>
+      <div><p style="font-weight:600;margin-bottom:14px;color:#fff">Explore</p><a class="footer-link" onclick="nav('home')">Home</a><a class="footer-link" onclick="nav('destinations')">Destinations</a><a class="footer-link" onclick="nav('packages')">Packages</a><a class="footer-link" onclick="nav('about')">About Us</a></div>
+      <div><p style="font-weight:600;margin-bottom:14px;color:#fff">Support</p><a class="footer-link" onclick="nav('contact')">Contact Us</a><a class="footer-link" onclick="nav('login')">My Account</a><a class="footer-link">FAQs</a><a class="footer-link">Privacy Policy</a></div>
+      <div><p style="font-weight:600;margin-bottom:14px;color:#fff">Contact</p><p style="font-size:13px;margin-bottom:7px">info@affobe.travel</p><p style="font-size:13px;margin-bottom:7px">+91 98765 43210</p><p style="font-size:13px">New Delhi, India</p></div>
     </div>
-    <div class="footer-bottom">
-      <span>2024 Affobe Travel Pvt. Ltd. All rights reserved.</span>
-      <span>Designed with care for every traveler</span>
-    </div>
+    <div class="footer-bottom"><span>2024 Affobe Travel Pvt. Ltd. All rights reserved.</span><span>Designed for every traveler</span></div>
   </footer>
 </div>
 
-<!-- DESTINATIONS PAGE -->
+<!-- ==================== DESTINATIONS ==================== -->
 <div id="page-destinations" class="page">
-  <div style="background:var(--primary);padding:80px 5% 60px;color:#fff;text-align:center">
-    <div class="tag" style="background:rgba(255,255,255,0.15);color:#fff">EXPLORE</div>
-    <h1 style="font-size:clamp(32px,5vw,56px);font-weight:800;margin:12px 0">All Destinations</h1>
-    <p style="font-size:17px;opacity:0.85">Discover extraordinary places across the globe</p>
-  </div>
-  <div class="section">
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px" id="destGrid"></div>
-  </div>
+  <div class="page-banner"><div class="tag" style="background:rgba(255,255,255,.15);color:#fff">EXPLORE</div><h1>All Destinations</h1><p>Discover extraordinary places across the globe</p></div>
+  <div class="section"><div class="grid-dest" id="destGrid"></div></div>
 </div>
 
-<!-- PACKAGES PAGE -->
+<!-- ==================== PACKAGES ==================== -->
 <div id="page-packages" class="page">
-  <div style="background:var(--primary);padding:80px 5% 60px;color:#fff;text-align:center">
-    <div class="tag" style="background:rgba(255,255,255,0.15);color:#fff">ALL PACKAGES</div>
-    <h1 style="font-size:clamp(32px,5vw,56px);font-weight:800;margin:12px 0">Travel Packages</h1>
-    <p style="font-size:17px;opacity:0.85">Handcrafted experiences for every kind of traveler</p>
-  </div>
+  <div class="page-banner"><div class="tag" style="background:rgba(255,255,255,.15);color:#fff">ALL PACKAGES</div><h1>Travel Packages</h1><p>Handcrafted experiences for every kind of traveler</p></div>
   <div class="section">
-    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px">
-      <button class="btn btn-primary btn-sm" onclick="filterPkgs('all')">All</button>
-      <button class="btn btn-outline btn-sm" onclick="filterPkgs('beach')">Beach</button>
-      <button class="btn btn-outline btn-sm" onclick="filterPkgs('culture')">Culture</button>
-      <button class="btn btn-outline btn-sm" onclick="filterPkgs('adventure')">Adventure</button>
-      <button class="btn btn-outline btn-sm" onclick="filterPkgs('luxury')">Luxury</button>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px" id="filterBtns">
+      <button class="btn btn-primary btn-sm" onclick="filterPkgs('all',this)">All</button>
+      <button class="btn btn-outline btn-sm" onclick="filterPkgs('beach',this)">Beach</button>
+      <button class="btn btn-outline btn-sm" onclick="filterPkgs('culture',this)">Culture</button>
+      <button class="btn btn-outline btn-sm" onclick="filterPkgs('adventure',this)">Adventure</button>
+      <button class="btn btn-outline btn-sm" onclick="filterPkgs('luxury',this)">Luxury</button>
     </div>
-    <div class="grid-3" id="pkgGrid"></div>
+    <div class="grid-auto" id="pkgGrid"></div>
   </div>
 </div>
 
-<!-- PACKAGE DETAIL PAGE -->
+<!-- ==================== PACKAGE DETAIL ==================== -->
 <div id="page-pkgDetail" class="page">
-  <div class="pkg-hero">
-    <img id="pkgDetailImg" src="" alt="">
-    <div class="pkg-hero-overlay"></div>
+  <div class="pkg-hero"><img id="pkgDetailImg" src="" alt=""><div class="pkg-hero-overlay"></div>
     <div class="pkg-hero-info">
-      <div style="display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap">
-        <span class="badge badge-info" id="pkgDetailTag"></span>
-        <span style="background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:50px" id="pkgDetailDur"></span>
-      </div>
+      <div style="display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap"><span class="badge badge-info" id="pkgDetailTag"></span><span style="background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:50px" id="pkgDetailDur"></span></div>
       <h1 id="pkgDetailTitle"></h1>
-      <div style="display:flex;align-items:center;gap:20px;margin-top:12px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:16px;margin-top:10px;flex-wrap:wrap">
         <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-        <span style="font-size:14px;opacity:0.85" id="pkgDetailRating"></span>
-        <span style="font-size:24px;font-weight:800;color:var(--accent)" id="pkgDetailPrice"></span>
+        <span style="font-size:13px;opacity:.85" id="pkgDetailRating"></span>
+        <span style="font-size:clamp(18px,3vw,26px);font-weight:800;color:var(--accent)" id="pkgDetailPrice"></span>
       </div>
     </div>
   </div>
-  <div style="padding:40px 5%;display:grid;grid-template-columns:1fr 380px;gap:40px;max-width:1300px;margin:0 auto" id="pkgDetailBody">
+  <div class="pkg-detail-layout" id="pkgDetailBody">
     <div>
-      <h2 style="font-size:22px;font-weight:700;margin-bottom:16px">Overview</h2>
-      <p id="pkgDetailDesc" style="color:var(--text2);line-height:1.8;margin-bottom:32px"></p>
-      <h2 style="font-size:22px;font-weight:700;margin-bottom:20px">Day-wise Itinerary</h2>
-      <div id="pkgDetailItinerary" style="margin-bottom:32px"></div>
-      <h2 style="font-size:22px;font-weight:700;margin-bottom:16px">Inclusions &amp; Exclusions</h2>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px">
-        <div><h3 style="color:var(--primary);font-size:15px;font-weight:700;margin-bottom:12px">Included</h3><ul class="inc-list" id="pkgInc"></ul></div>
-        <div><h3 style="color:#e74c3c;font-size:15px;font-weight:700;margin-bottom:12px">Excluded</h3><ul class="inc-list excl-list" id="pkgExcl"></ul></div>
+      <h2 style="font-size:clamp(17px,2.5vw,22px);font-weight:700;margin-bottom:14px">Overview</h2>
+      <p id="pkgDetailDesc" style="color:var(--text2);line-height:1.8;margin-bottom:28px;font-size:15px"></p>
+      <h2 style="font-size:clamp(17px,2.5vw,22px);font-weight:700;margin-bottom:18px">Day-wise Itinerary</h2>
+      <div id="pkgDetailItinerary" style="margin-bottom:28px"></div>
+      <h2 style="font-size:clamp(17px,2.5vw,22px);font-weight:700;margin-bottom:14px">Inclusions &amp; Exclusions</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;margin-bottom:28px">
+        <div><h3 style="color:var(--primary);font-size:14px;font-weight:700;margin-bottom:10px">Included</h3><ul class="inc-list" id="pkgInc"></ul></div>
+        <div><h3 style="color:#e74c3c;font-size:14px;font-weight:700;margin-bottom:10px">Excluded</h3><ul class="inc-list excl-list" id="pkgExcl"></ul></div>
       </div>
-      <h2 style="font-size:22px;font-weight:700;margin-bottom:16px">Photo Gallery</h2>
+      <h2 style="font-size:clamp(17px,2.5vw,22px);font-weight:700;margin-bottom:14px">Photo Gallery</h2>
       <div class="gallery-grid" id="pkgGallery"></div>
     </div>
     <div>
-      <div style="background:var(--white);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);position:sticky;top:80px">
-        <div style="font-size:28px;font-weight:800;color:var(--primary);margin-bottom:4px" id="stickyPrice"></div>
-        <div style="font-size:13px;color:var(--text3);margin-bottom:20px">per person, all inclusive</div>
-        <div style="margin-bottom:16px"><label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px">Select Date</label><input type="date" id="pkgDate" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px"></div>
-        <div style="margin-bottom:20px"><label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px">Travelers</label>
-          <select style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px" id="pkgTravelers">
-            <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option>
-          </select>
+      <div class="sticky-book">
+        <div style="font-size:clamp(20px,3vw,26px);font-weight:800;color:var(--primary);margin-bottom:4px" id="stickyPrice"></div>
+        <div style="font-size:12px;color:var(--text3);margin-bottom:18px">per person, all inclusive</div>
+        <div style="margin-bottom:14px"><label style="font-size:13px;font-weight:600;display:block;margin-bottom:5px">Select Date</label><input type="date" id="pkgDate" class="field-input"></div>
+        <div style="margin-bottom:18px"><label style="font-size:13px;font-weight:600;display:block;margin-bottom:5px">Travelers</label>
+          <select id="pkgTravelers" class="field-input"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select>
         </div>
-        <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="startBooking()">Book Now</button>
-        <button class="btn btn-outline" style="width:100%;justify-content:center;margin-top:10px" onclick="savePackage()">Save Package</button>
-        <div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--border)">
-          <div style="font-size:13px;color:var(--text3);text-align:center;margin-bottom:4px">Starting from</div>
-          <div style="font-size:12px;color:var(--text3);text-align:center">Free cancellation up to 7 days before travel</div>
-        </div>
+        <button class="btn btn-primary btn-full" onclick="startBooking()">Book Now</button>
+        <button class="btn btn-outline btn-full" style="margin-top:10px" onclick="savePackage()">Save Package</button>
+        <p style="font-size:12px;color:var(--text3);text-align:center;margin-top:14px;line-height:1.5">Free cancellation up to 7 days before travel</p>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ABOUT PAGE -->
+<!-- ==================== ABOUT ==================== -->
 <div id="page-about" class="page">
-  <div style="background:var(--primary);padding:80px 5% 60px;color:#fff;text-align:center">
-    <h1 style="font-size:clamp(32px,5vw,56px);font-weight:800;margin-bottom:12px">About Affobe</h1>
-    <p style="font-size:17px;opacity:0.85;max-width:600px;margin:0 auto">We exist to make extraordinary travel experiences accessible to everyone</p>
-  </div>
+  <div class="page-banner"><h1>About Affobe</h1><p>We exist to make extraordinary travel experiences accessible to everyone</p></div>
   <div class="section section-alt">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(28px,5vw,60px);align-items:center">
       <div>
         <div class="tag">OUR STORY</div>
-        <h2 style="font-size:32px;font-weight:700;margin:12px 0 16px">15 Years of Crafting Unforgettable Journeys</h2>
-        <p style="color:var(--text2);line-height:1.8;margin-bottom:16px">Founded in 2009, Affobe began with a simple mission: to connect travelers with the world's most incredible destinations, while ensuring every trip is seamless, memorable, and worth every penny.</p>
-        <p style="color:var(--text2);line-height:1.8;margin-bottom:24px">Today, we are a team of 200+ travel enthusiasts who have collectively visited over 90 countries. Our curated packages span 120+ destinations across 6 continents.</p>
+        <h2 style="font-size:clamp(20px,3.5vw,32px);font-weight:700;margin:12px 0 14px">15 Years of Crafting Unforgettable Journeys</h2>
+        <p style="color:var(--text2);line-height:1.8;margin-bottom:14px;font-size:15px">Founded in 2009, Affobe began with a simple mission: to connect travelers with the world's most incredible destinations, while ensuring every trip is seamless, memorable, and worth every penny.</p>
+        <p style="color:var(--text2);line-height:1.8;margin-bottom:22px;font-size:15px">Today, we are a team of 200+ travel enthusiasts who have collectively visited over 90 countries. Our curated packages span 120+ destinations across 6 continents.</p>
         <button class="btn btn-primary" onclick="nav('contact')">Get in Touch</button>
       </div>
-      <div><img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=700&q=80" alt="About" style="width:100%;border-radius:var(--radius);box-shadow:var(--shadow-lg)"></div>
+      <div><img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=700&q=80" alt="About Affobe" style="width:100%;border-radius:var(--radius);box-shadow:var(--shadow-lg)"></div>
     </div>
   </div>
   <div class="section">
     <div class="section-header"><div class="tag">OUR VALUES</div><h2>What We Stand For</h2></div>
     <div class="about-values">
-      <div class="value-card"><div class="value-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div><h3 style="font-size:16px;font-weight:700;margin-bottom:8px">Passion for Travel</h3><p style="font-size:14px;color:var(--text2)">We live and breathe travel. Every package is crafted by people who've been there.</p></div>
-      <div class="value-card"><div class="value-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div><h3 style="font-size:16px;font-weight:700;margin-bottom:8px">Global Network</h3><p style="font-size:14px;color:var(--text2)">Partnerships with 2,000+ hotels and 150+ airlines across the globe.</p></div>
-      <div class="value-card"><div class="value-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><h3 style="font-size:16px;font-weight:700;margin-bottom:8px">Expert Team</h3><p style="font-size:14px;color:var(--text2)">200+ dedicated travel specialists available to guide your journey.</p></div>
-      <div class="value-card"><div class="value-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3 style="font-size:16px;font-weight:700;margin-bottom:8px">Safe &amp; Trusted</h3><p style="font-size:14px;color:var(--text2)">IATA accredited, fully insured and trusted by 50,000+ travelers globally.</p></div>
+      <div class="value-card"><div class="value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div><h3 style="font-size:15px;font-weight:700;margin-bottom:7px">Passion for Travel</h3><p style="font-size:13px;color:var(--text2)">We live and breathe travel. Every package is crafted by people who've been there.</p></div>
+      <div class="value-card"><div class="value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div><h3 style="font-size:15px;font-weight:700;margin-bottom:7px">Global Network</h3><p style="font-size:13px;color:var(--text2)">Partnerships with 2,000+ hotels and 150+ airlines across the globe.</p></div>
+      <div class="value-card"><div class="value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><h3 style="font-size:15px;font-weight:700;margin-bottom:7px">Expert Team</h3><p style="font-size:13px;color:var(--text2)">200+ dedicated travel specialists available to guide your every journey.</p></div>
+      <div class="value-card"><div class="value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3 style="font-size:15px;font-weight:700;margin-bottom:7px">Safe &amp; Trusted</h3><p style="font-size:13px;color:var(--text2)">IATA accredited, fully insured and trusted by 50,000+ travelers globally.</p></div>
     </div>
   </div>
   <div class="stats-bar">
@@ -578,19 +550,16 @@ tr:last-child td{border-bottom:none}
   </div>
 </div>
 
-<!-- CONTACT PAGE -->
+<!-- ==================== CONTACT ==================== -->
 <div id="page-contact" class="page">
-  <div style="background:var(--primary);padding:80px 5% 60px;color:#fff;text-align:center">
-    <h1 style="font-size:clamp(32px,5vw,56px);font-weight:800;margin-bottom:12px">Contact Us</h1>
-    <p style="font-size:17px;opacity:0.85">We'd love to help plan your perfect trip</p>
-  </div>
+  <div class="page-banner"><h1>Contact Us</h1><p>We'd love to help plan your perfect trip</p></div>
   <div class="section section-alt">
     <div class="contact-grid">
       <div>
-        <h2 style="font-size:26px;font-weight:700;margin-bottom:8px">Send us a message</h2>
-        <p style="color:var(--text2);margin-bottom:28px">Our travel experts will respond within 24 hours</p>
+        <h2 style="font-size:clamp(18px,3vw,24px);font-weight:700;margin-bottom:7px">Send us a message</h2>
+        <p style="color:var(--text2);margin-bottom:22px;font-size:14px">Our travel experts will respond within 24 hours</p>
         <div class="contact-form">
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><input placeholder="First Name"><input placeholder="Last Name"></div>
+          <div class="two-col"><input placeholder="First Name"><input placeholder="Last Name"></div>
           <input type="email" placeholder="Email Address">
           <input type="tel" placeholder="Phone Number">
           <select><option>Select Destination</option><option>Bali, Indonesia</option><option>Paris, France</option><option>Santorini, Greece</option><option>Kyoto, Japan</option><option>Maldives</option></select>
@@ -599,39 +568,27 @@ tr:last-child td{border-bottom:none}
         </div>
       </div>
       <div>
-        <h2 style="font-size:26px;font-weight:700;margin-bottom:24px">Get in touch</h2>
-        <div style="margin-bottom:24px;padding:20px;background:var(--primary-light);border-radius:var(--radius-sm)">
-          <div style="font-weight:600;margin-bottom:4px;color:var(--primary)">Office Address</div>
-          <p style="font-size:14px;color:var(--text2)">42, Connaught Place, New Delhi - 110001, India</p>
-        </div>
-        <div style="margin-bottom:24px;padding:20px;background:var(--primary-light);border-radius:var(--radius-sm)">
-          <div style="font-weight:600;margin-bottom:4px;color:var(--primary)">Phone</div>
-          <p style="font-size:14px;color:var(--text2)">+91 98765 43210 (Mon-Sat, 9am-7pm IST)</p>
-        </div>
-        <div style="margin-bottom:24px;padding:20px;background:var(--primary-light);border-radius:var(--radius-sm)">
-          <div style="font-weight:600;margin-bottom:4px;color:var(--primary)">Email</div>
-          <p style="font-size:14px;color:var(--text2)">info@affobe.travel | support@affobe.travel</p>
-        </div>
-        <div style="padding:20px;background:var(--primary-light);border-radius:var(--radius-sm)">
-          <div style="font-weight:600;margin-bottom:4px;color:var(--primary)">Business Hours</div>
-          <p style="font-size:14px;color:var(--text2)">Monday - Saturday: 9:00 AM - 7:00 PM IST<br>Sunday: 10:00 AM - 4:00 PM IST</p>
-        </div>
+        <h2 style="font-size:clamp(18px,3vw,24px);font-weight:700;margin-bottom:20px">Get in touch</h2>
+        <div style="margin-bottom:18px;padding:18px;background:var(--primary-light);border-radius:var(--radius-sm)"><div style="font-weight:600;margin-bottom:4px;color:var(--primary);font-size:14px">Office Address</div><p style="font-size:13px;color:var(--text2)">42, Connaught Place, New Delhi - 110001, India</p></div>
+        <div style="margin-bottom:18px;padding:18px;background:var(--primary-light);border-radius:var(--radius-sm)"><div style="font-weight:600;margin-bottom:4px;color:var(--primary);font-size:14px">Phone</div><p style="font-size:13px;color:var(--text2)">+91 98765 43210 (Mon-Sat, 9am-7pm IST)</p></div>
+        <div style="margin-bottom:18px;padding:18px;background:var(--primary-light);border-radius:var(--radius-sm)"><div style="font-weight:600;margin-bottom:4px;color:var(--primary);font-size:14px">Email</div><p style="font-size:13px;color:var(--text2)">info@affobe.travel | support@affobe.travel</p></div>
+        <div style="padding:18px;background:var(--primary-light);border-radius:var(--radius-sm)"><div style="font-weight:600;margin-bottom:4px;color:var(--primary);font-size:14px">Business Hours</div><p style="font-size:13px;color:var(--text2)">Monday - Saturday: 9:00 AM - 7:00 PM IST<br>Sunday: 10:00 AM - 4:00 PM IST</p></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- USER LOGIN -->
+<!-- ==================== USER LOGIN ==================== -->
 <div id="page-login" class="page">
   <div class="auth-page">
     <div class="auth-left">
       <div class="auth-left-content">
-        <div style="font-size:28px;font-weight:800;margin-bottom:16px">Affo<span style="color:var(--accent)">be</span></div>
-        <h2 style="font-size:36px;font-weight:800;line-height:1.2;margin-bottom:16px">Your Journey Begins Here</h2>
-        <p style="font-size:16px;opacity:0.85;line-height:1.7">Sign in to access your bookings, saved trips, and exclusive member deals.</p>
-        <div style="margin-top:32px;display:flex;gap:16px;flex-wrap:wrap">
-          <div style="background:rgba(255,255,255,0.1);padding:14px 20px;border-radius:var(--radius-sm)"><div style="font-size:20px;font-weight:700">50K+</div><div style="font-size:12px;opacity:0.8">Travelers</div></div>
-          <div style="background:rgba(255,255,255,0.1);padding:14px 20px;border-radius:var(--radius-sm)"><div style="font-size:20px;font-weight:700">120+</div><div style="font-size:12px;opacity:0.8">Destinations</div></div>
+        <div style="font-size:26px;font-weight:800;margin-bottom:14px">Affo<span style="color:var(--accent)">be</span></div>
+        <h2 style="font-size:clamp(24px,4vw,36px);font-weight:800;line-height:1.2;margin-bottom:14px">Your Journey Begins Here</h2>
+        <p style="font-size:15px;opacity:.85;line-height:1.7">Sign in to access your bookings, saved trips, and exclusive member deals.</p>
+        <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap">
+          <div style="background:rgba(255,255,255,.12);padding:12px 18px;border-radius:var(--radius-sm)"><div style="font-size:20px;font-weight:700">50K+</div><div style="font-size:11px;opacity:.8">Travelers</div></div>
+          <div style="background:rgba(255,255,255,.12);padding:12px 18px;border-radius:var(--radius-sm)"><div style="font-size:20px;font-weight:700">120+</div><div style="font-size:11px;opacity:.8">Destinations</div></div>
         </div>
       </div>
     </div>
@@ -639,62 +596,44 @@ tr:last-child td{border-bottom:none}
       <div class="auth-form">
         <h2>Welcome back</h2>
         <p>Sign in to your Affobe account</p>
-        <div class="form-group">
-          <label>User ID / Email</label>
-          <input type="text" id="userId" placeholder="user@123">
-          <div class="error-msg" id="userIdErr" style="display:none">Invalid credentials</div>
-        </div>
-        <div class="form-group">
-          <label>Password</label>
-          <input type="password" id="userPass" placeholder="userdemo">
-        </div>
-        <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="loginUser()">Sign In</button>
+        <div class="form-group"><label>User ID / Email</label><input type="text" id="userId" placeholder="user@123"><div class="error-msg" id="userIdErr">Invalid credentials. Please try again.</div></div>
+        <div class="form-group"><label>Password</label><input type="password" id="userPass" placeholder="userdemo"></div>
+        <button class="btn btn-primary btn-full" onclick="loginUser()">Sign In</button>
         <div class="switch-auth">Admin? <a onclick="nav('adminLogin')">Admin Login</a></div>
         <div class="switch-auth" style="margin-top:8px"><a onclick="nav('home')">Continue as guest</a></div>
-        <div style="margin-top:16px;padding:12px;background:var(--primary-light);border-radius:var(--radius-sm);font-size:13px;color:var(--text2)">
-          Demo: ID: <strong>user@123</strong> | Password: <strong>userdemo</strong>
-        </div>
+        <div class="demo-hint">Demo — ID: <strong>user@123</strong> | Password: <strong>userdemo</strong></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ADMIN LOGIN -->
+<!-- ==================== ADMIN LOGIN ==================== -->
 <div id="page-adminLogin" class="page">
   <div class="auth-page">
     <div class="auth-left" style="background:linear-gradient(135deg,#1a1a2e,#16213e)">
       <div class="auth-left-content">
-        <div style="font-size:28px;font-weight:800;margin-bottom:16px">Affo<span style="color:var(--accent)">be</span></div>
-        <h2 style="font-size:36px;font-weight:800;line-height:1.2;margin-bottom:16px">Admin Portal</h2>
-        <p style="font-size:16px;opacity:0.85;line-height:1.7">Manage packages, bookings, analytics and your entire travel platform from one place.</p>
+        <div style="font-size:26px;font-weight:800;margin-bottom:14px">Affo<span style="color:var(--accent)">be</span></div>
+        <h2 style="font-size:clamp(24px,4vw,36px);font-weight:800;line-height:1.2;margin-bottom:14px">Admin Portal</h2>
+        <p style="font-size:15px;opacity:.85;line-height:1.7">Manage packages, bookings, analytics and your entire travel platform from one place.</p>
       </div>
     </div>
     <div class="auth-right">
       <div class="auth-form">
         <h2>Admin Sign In</h2>
         <p>Access the Affobe management panel</p>
-        <div class="form-group">
-          <label>Admin Email</label>
-          <input type="email" id="adminEmail" placeholder="Admin@123">
-        </div>
-        <div class="form-group">
-          <label>Password</label>
-          <input type="password" id="adminPass" placeholder="admindemo">
-          <div class="error-msg" id="adminErr" style="display:none">Invalid admin credentials</div>
-        </div>
-        <button class="btn btn-primary" style="width:100%;justify-content:center;background:#1a1a2e" onclick="loginAdmin()">Sign In as Admin</button>
+        <div class="form-group"><label>Admin Email</label><input type="email" id="adminEmail" placeholder="Admin@123"></div>
+        <div class="form-group"><label>Password</label><input type="password" id="adminPass" placeholder="admindemo"><div class="error-msg" id="adminErr">Invalid admin credentials.</div></div>
+        <button class="btn btn-primary btn-full" style="background:#1a1a2e" onclick="loginAdmin()">Sign In as Admin</button>
         <div class="switch-auth">Not an admin? <a onclick="nav('login')">User Login</a></div>
-        <div style="margin-top:16px;padding:12px;background:#f0f4ff;border-radius:var(--radius-sm);font-size:13px;color:var(--text2)">
-          Demo: Email: <strong>Admin@123</strong> | Password: <strong>admindemo</strong>
-        </div>
+        <div class="demo-hint" style="background:#f0f4ff">Demo — Email: <strong>Admin@123</strong> | Password: <strong>admindemo</strong></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- BOOKING FLOW -->
+<!-- ==================== BOOKING FLOW ==================== -->
 <div id="page-booking" class="page">
-  <div style="background:var(--white);border-bottom:1px solid var(--border);padding:16px 5%;display:flex;align-items:center;gap:16px">
+  <div style="background:var(--white);border-bottom:1px solid var(--border);padding:14px 4%;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
     <span onclick="nav('pkgDetail')" style="cursor:pointer;color:var(--primary);font-weight:600;font-size:14px">Back to Package</span>
     <span style="color:var(--border)">|</span>
     <span style="font-size:14px;color:var(--text2)" id="bookingPkgName"></span>
@@ -706,35 +645,37 @@ tr:last-child td{border-bottom:none}
       <div class="step-item" id="s3"><div class="step-num">3</div><div class="step-label">Review</div></div>
       <div class="step-item" id="s4"><div class="step-num">4</div><div class="step-label">Payment</div></div>
     </div>
+
     <div id="bookingStep1" class="booking-card">
       <h3>Select Your Travel Date</h3>
       <div class="date-grid">
-        <div><label class="form-group" style="font-size:13px;font-weight:600;display:block;margin-bottom:6px">Departure Date</label><input type="date" id="depDate" style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px"></div>
-        <div><label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px">Return Date</label><input type="date" id="retDate" style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px"></div>
+        <div><label style="font-size:13px;font-weight:600;display:block;margin-bottom:5px">Departure Date</label><input type="date" id="depDate" class="field-input"></div>
+        <div><label style="font-size:13px;font-weight:600;display:block;margin-bottom:5px">Return Date</label><input type="date" id="retDate" class="field-input"></div>
       </div>
-      <div style="margin-top:20px"><label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px">Number of Travelers</label>
-        <select id="numTravelers" style="width:200px;padding:12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px">
-          <option>1</option><option selected>2</option><option>3</option><option>4</option>
-        </select>
+      <div style="margin-top:18px"><label style="font-size:13px;font-weight:600;display:block;margin-bottom:5px">Number of Travelers</label>
+        <select id="numTravelers" class="field-input" style="width:min(200px,100%)"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
       </div>
-      <div style="margin-top:28px"><button class="btn btn-primary" onclick="nextStep(2)">Continue</button></div>
+      <div style="margin-top:24px"><button class="btn btn-primary" onclick="nextStep(2)">Continue</button></div>
     </div>
+
     <div id="bookingStep2" class="booking-card" style="display:none">
       <h3>Traveler Details</h3>
       <div id="travelerForms"></div>
-      <div style="display:flex;gap:12px;margin-top:8px">
+      <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">
         <button class="btn btn-outline" onclick="nextStep(1)">Back</button>
         <button class="btn btn-primary" onclick="nextStep(3)">Continue</button>
       </div>
     </div>
+
     <div id="bookingStep3" class="booking-card" style="display:none">
       <h3>Review Your Booking</h3>
       <div class="pkg-summary" id="reviewSummary"></div>
-      <div style="display:flex;gap:12px;margin-top:8px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="btn btn-outline" onclick="nextStep(2)">Back</button>
         <button class="btn btn-primary" onclick="nextStep(4)">Proceed to Payment</button>
       </div>
     </div>
+
     <div id="bookingStep4" class="booking-card" style="display:none">
       <h3>Payment</h3>
       <div class="payment-methods">
@@ -744,13 +685,13 @@ tr:last-child td{border-bottom:none}
         <div class="payment-opt" onclick="selectPay(this)">Net Banking</div>
       </div>
       <div class="card-fields">
-        <div style="grid-column:span 2"><label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px">Card Number</label><input style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px" placeholder="1234 5678 9012 3456"></div>
-        <div><label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px">Expiry</label><input style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px" placeholder="MM/YY"></div>
-        <div><label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px">CVV</label><input type="password" style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px" placeholder="***"></div>
-        <div style="grid-column:span 2"><label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px">Cardholder Name</label><input style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px" placeholder="As on card"></div>
+        <div class="field-full"><label style="font-size:13px;font-weight:600;display:block;margin-bottom:5px">Card Number</label><input class="field-input" placeholder="1234 5678 9012 3456"></div>
+        <div><label style="font-size:13px;font-weight:600;display:block;margin-bottom:5px">Expiry</label><input class="field-input" placeholder="MM/YY"></div>
+        <div><label style="font-size:13px;font-weight:600;display:block;margin-bottom:5px">CVV</label><input type="password" class="field-input" placeholder="***"></div>
+        <div class="field-full"><label style="font-size:13px;font-weight:600;display:block;margin-bottom:5px">Cardholder Name</label><input class="field-input" placeholder="As on card"></div>
       </div>
-      <div class="pkg-summary" id="paymentSummary" style="margin-top:20px"></div>
-      <div style="display:flex;gap:12px;margin-top:8px">
+      <div class="pkg-summary" id="paymentSummary" style="margin-top:18px"></div>
+      <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;align-items:center">
         <button class="btn btn-outline" onclick="nextStep(3)">Back</button>
         <button class="btn btn-accent btn-lg" onclick="confirmBooking()">Pay &amp; Confirm Booking</button>
       </div>
@@ -758,150 +699,119 @@ tr:last-child td{border-bottom:none}
   </div>
 </div>
 
-<!-- CONFIRMATION PAGE -->
+<!-- ==================== CONFIRMATION ==================== -->
 <div id="page-confirmation" class="page">
   <div class="confirm-page">
     <div class="confirm-card">
-      <div class="confirm-icon">
-        <svg width="40" height="40" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
-      <h2 style="font-size:28px;font-weight:800;color:var(--primary)">Booking Confirmed!</h2>
-      <p style="color:var(--text2);margin-top:8px">Your travel voucher has been sent to your email</p>
+      <div class="confirm-icon"><svg width="38" height="38" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h2 style="font-size:clamp(20px,4vw,28px);font-weight:800;color:var(--primary)">Booking Confirmed!</h2>
+      <p style="color:var(--text2);margin-top:6px;font-size:14px">Your travel voucher has been sent to your registered email</p>
       <div class="confirm-id" id="bookingId">AFBO-2024-XXXX</div>
-      <div style="text-align:left;margin:24px 0" id="confirmDetails"></div>
-      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px">
+      <div style="text-align:left;margin:20px 0" id="confirmDetails"></div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px">
         <button class="btn btn-primary" onclick="showToast('Voucher downloaded!')">Download Voucher</button>
-        <button class="btn btn-outline" onclick="nav('userDash')">View My Bookings</button>
+        <button class="btn btn-outline" onclick="nav('userDash')">My Bookings</button>
         <button class="btn btn-outline" onclick="nav('home')">Back to Home</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- USER DASHBOARD -->
+<!-- ==================== USER DASHBOARD ==================== -->
 <div id="page-userDash" class="page">
-  <div class="user-dash-grid">
-    <div class="user-sidebar">
+  <div class="user-dash-layout">
+    <div class="user-sidebar" id="userSidebarEl">
       <div class="user-profile-box">
         <div class="user-avatar" id="dashInitial">RK</div>
-        <h3 id="dashName">Rahul Kumar</h3>
-        <p id="dashEmail">user@123</p>
+        <h3 id="dashName" style="font-size:15px">Rahul Kumar</h3>
+        <p id="dashEmail" style="font-size:12px">user@123</p>
       </div>
       <div class="user-nav">
-        <div class="user-nav-link active" onclick="showUserTab('bookings',this)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-          My Bookings
-        </div>
-        <div class="user-nav-link" onclick="showUserTab('upcoming',this)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          Upcoming Trips
-        </div>
-        <div class="user-nav-link" onclick="showUserTab('saved',this)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
-          Saved Packages
-        </div>
-        <div class="user-nav-link" onclick="showUserTab('notifs',this)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
-          Notifications
-        </div>
-        <div class="user-nav-link" onclick="showUserTab('profile',this)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          Profile Settings
-        </div>
-        <div class="user-nav-link" onclick="logoutUser()" style="color:#e74c3c;margin-top:8px">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
-          Sign Out
-        </div>
+        <div class="user-nav-link active" onclick="showUserTab('bookings',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg> My Bookings</div>
+        <div class="user-nav-link" onclick="showUserTab('upcoming',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Upcoming Trips</div>
+        <div class="user-nav-link" onclick="showUserTab('saved',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg> Saved Packages</div>
+        <div class="user-nav-link" onclick="showUserTab('notifs',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg> Notifications</div>
+        <div class="user-nav-link" onclick="showUserTab('profile',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Profile Settings</div>
+        <div class="user-nav-link" onclick="logoutUser()" style="color:#e74c3c;margin-top:8px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg> Sign Out</div>
       </div>
     </div>
+
+    <!-- Mobile tab bar for user dash -->
     <div>
-      <div id="utab-bookings">
-        <h2 style="font-size:22px;font-weight:700;margin-bottom:20px">My Bookings</h2>
-        <div id="userBookingsList"></div>
+      <div id="userMobileTabs" style="display:none;overflow-x:auto;margin-bottom:16px">
+        <div style="display:flex;gap:6px;min-width:max-content;padding-bottom:4px">
+          <button class="btn btn-primary btn-sm" onclick="showUserTab('bookings',this)">Bookings</button>
+          <button class="btn btn-outline btn-sm" onclick="showUserTab('upcoming',this)">Upcoming</button>
+          <button class="btn btn-outline btn-sm" onclick="showUserTab('saved',this)">Saved</button>
+          <button class="btn btn-outline btn-sm" onclick="showUserTab('notifs',this)">Notifications</button>
+          <button class="btn btn-outline btn-sm" onclick="showUserTab('profile',this)">Profile</button>
+          <button class="btn btn-outline btn-sm" onclick="logoutUser()" style="color:#e74c3c;border-color:#e74c3c">Sign Out</button>
+        </div>
       </div>
-      <div id="utab-upcoming" style="display:none">
-        <h2 style="font-size:22px;font-weight:700;margin-bottom:20px">Upcoming Trips</h2>
-        <div id="upcomingList"></div>
-      </div>
-      <div id="utab-saved" style="display:none">
-        <h2 style="font-size:22px;font-weight:700;margin-bottom:20px">Saved Packages</h2>
-        <div class="grid-3" id="savedList"></div>
-      </div>
-      <div id="utab-notifs" style="display:none">
-        <h2 style="font-size:22px;font-weight:700;margin-bottom:20px">Notifications</h2>
-        <div id="notifsList"></div>
-      </div>
+
+      <div id="utab-bookings"><h2 style="font-size:clamp(17px,2.5vw,22px);font-weight:700;margin-bottom:18px">My Bookings</h2><div id="userBookingsList"></div></div>
+      <div id="utab-upcoming" style="display:none"><h2 style="font-size:clamp(17px,2.5vw,22px);font-weight:700;margin-bottom:18px">Upcoming Trips</h2><div id="upcomingList"></div></div>
+      <div id="utab-saved" style="display:none"><h2 style="font-size:clamp(17px,2.5vw,22px);font-weight:700;margin-bottom:18px">Saved Packages</h2><div class="grid-auto" id="savedList"></div></div>
+      <div id="utab-notifs" style="display:none"><h2 style="font-size:clamp(17px,2.5vw,22px);font-weight:700;margin-bottom:18px">Notifications</h2><div id="notifsList"></div></div>
       <div id="utab-profile" style="display:none">
-        <h2 style="font-size:22px;font-weight:700;margin-bottom:20px">Profile Settings</h2>
-        <div style="background:var(--white);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)">
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
-            <div><label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px">First Name</label><input style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px" value="Rahul"></div>
-            <div><label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px">Last Name</label><input style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px" value="Kumar"></div>
-            <div style="grid-column:span 2"><label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px">Email</label><input style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px" value="user@123"></div>
-            <div><label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px">Phone</label><input style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px" value="+91 98765 43210"></div>
-            <div><label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px">City</label><input style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px" value="New Delhi"></div>
+        <h2 style="font-size:clamp(17px,2.5vw,22px);font-weight:700;margin-bottom:18px">Profile Settings</h2>
+        <div style="background:var(--white);border-radius:var(--radius);padding:clamp(18px,3vw,28px);box-shadow:var(--shadow)">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px">
+            <div><label style="font-size:13px;font-weight:600;display:block;margin-bottom:5px">First Name</label><input class="field-input" value="Rahul"></div>
+            <div><label style="font-size:13px;font-weight:600;display:block;margin-bottom:5px">Last Name</label><input class="field-input" value="Kumar"></div>
+            <div style="grid-column:1/-1"><label style="font-size:13px;font-weight:600;display:block;margin-bottom:5px">Email</label><input class="field-input" value="user@123"></div>
+            <div><label style="font-size:13px;font-weight:600;display:block;margin-bottom:5px">Phone</label><input class="field-input" value="+91 98765 43210"></div>
+            <div><label style="font-size:13px;font-weight:600;display:block;margin-bottom:5px">City</label><input class="field-input" value="New Delhi"></div>
           </div>
-          <button class="btn btn-primary" style="margin-top:20px" onclick="showToast('Profile updated successfully!')">Save Changes</button>
+          <button class="btn btn-primary" style="margin-top:18px" onclick="showToast('Profile updated successfully!')">Save Changes</button>
         </div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ADMIN DASHBOARD -->
+<!-- ==================== ADMIN DASHBOARD ==================== -->
 <div id="page-adminDash" class="page" style="padding:0">
+  <div class="overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
   <div class="dashboard">
-    <div class="sidebar">
-      <div class="sidebar-logo">Affo<span>be</span> Admin</div>
+    <div class="sidebar" id="adminSidebar">
+      <div class="sidebar-logo">
+        <span>Affo<span style="color:var(--accent)">be</span> Admin</span>
+        <button class="sidebar-close" onclick="closeSidebar()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
       <div class="sidebar-nav">
         <div class="sidebar-section">Main</div>
-        <div class="sidebar-link active" onclick="showAdminTab('overview',this)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-          Dashboard
-        </div>
-        <div class="sidebar-link" onclick="showAdminTab('bookings',this)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
-          Bookings
-        </div>
-        <div class="sidebar-link" onclick="showAdminTab('packages',this)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
-          Packages
-        </div>
-        <div class="sidebar-link" onclick="showAdminTab('customers',this)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-          Customers
-        </div>
+        <div class="sidebar-link active" onclick="showAdminTab('overview',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> Dashboard</div>
+        <div class="sidebar-link" onclick="showAdminTab('bookings',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg> Bookings</div>
+        <div class="sidebar-link" onclick="showAdminTab('packages',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg> Packages</div>
+        <div class="sidebar-link" onclick="showAdminTab('customers',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg> Customers</div>
         <div class="sidebar-section">Analytics</div>
-        <div class="sidebar-link" onclick="showAdminTab('analytics',this)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-          Analytics
-        </div>
-        <div class="sidebar-link" onclick="showAdminTab('reports',this)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          Reports
-        </div>
+        <div class="sidebar-link" onclick="showAdminTab('analytics',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Analytics</div>
+        <div class="sidebar-link" onclick="showAdminTab('reports',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Reports</div>
         <div class="sidebar-section">System</div>
-        <div class="sidebar-link" onclick="showAdminTab('settings',this)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
-          Settings
-        </div>
-        <div class="sidebar-link" onclick="logoutAdmin()" style="color:rgba(255,100,100,0.9);margin-top:16px">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
-          Sign Out
-        </div>
+        <div class="sidebar-link" onclick="showAdminTab('settings',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg> Settings</div>
+        <div class="sidebar-link" onclick="logoutAdmin()" style="color:rgba(255,120,120,.9);margin-top:14px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg> Sign Out</div>
       </div>
     </div>
+
     <div class="main-content">
       <div class="dash-header">
-        <h1 id="adminTabTitle">Dashboard Overview</h1>
-        <div style="display:flex;align-items:center;gap:12px">
-          <span style="font-size:13px;color:var(--text3)">Welcome, Admin</span>
+        <div style="display:flex;align-items:center;gap:10px">
+          <button class="menu-toggle" onclick="openSidebar()" aria-label="Open menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 id="adminTabTitle">Dashboard Overview</h1>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:12px;color:var(--text3);display:none" id="adminNameLabel">Admin</span>
           <div class="nav-avatar" style="background:#1a1a2e">AD</div>
         </div>
       </div>
-      <div class="dash-body">
 
-        <!-- OVERVIEW TAB -->
+      <div class="dash-body">
+        <!-- OVERVIEW -->
         <div id="atab-overview">
           <div class="metric-grid">
             <div class="metric-card"><div class="m-label">Total Bookings</div><div class="m-value">3,842</div><div class="m-change up">+12.5% this month</div></div>
@@ -910,68 +820,62 @@ tr:last-child td{border-bottom:none}
             <div class="metric-card"><div class="m-label">Total Customers</div><div class="m-value">12,640</div><div class="m-change up">+8.7% this month</div></div>
           </div>
           <div class="chart-grid">
-            <div class="chart-card"><h3>Monthly Booking Trends</h3><canvas id="bookingChart" height="100"></canvas></div>
-            <div class="chart-card"><h3>Top Destinations</h3><canvas id="destChart" height="200"></canvas></div>
+            <div class="chart-card"><h3>Monthly Booking Trends</h3><canvas id="bookingChart"></canvas></div>
+            <div class="chart-card"><h3>Top Destinations</h3><canvas id="destChart"></canvas></div>
           </div>
-          <div class="chart-card" style="margin-bottom:24px"><h3>Revenue Analytics (INR Lakhs)</h3><canvas id="revenueChart" height="80"></canvas></div>
-          <div class="table-card">
-            <h3>Recent Bookings</h3>
-            <table>
-              <tr><th>Booking ID</th><th>Customer</th><th>Package</th><th>Date</th><th>Amount</th><th>Status</th></tr>
-              <tr><td>AFBO-3842</td><td>Priya Sharma</td><td>Bali Bliss 5D</td><td>Dec 15, 2024</td><td>INR 90,000</td><td><span class="badge badge-success">Confirmed</span></td></tr>
-              <tr><td>AFBO-3841</td><td>Rahul Verma</td><td>Paris Romance 7D</td><td>Dec 12, 2024</td><td>INR 2,40,000</td><td><span class="badge badge-success">Confirmed</span></td></tr>
-              <tr><td>AFBO-3840</td><td>Anjali Singh</td><td>Santorini Dream 6D</td><td>Dec 10, 2024</td><td>INR 1,90,000</td><td><span class="badge badge-warning">Pending</span></td></tr>
-              <tr><td>AFBO-3839</td><td>Vikram Nair</td><td>Japan Explorer 8D</td><td>Dec 8, 2024</td><td>INR 2,20,000</td><td><span class="badge badge-success">Confirmed</span></td></tr>
-              <tr><td>AFBO-3838</td><td>Meera Patel</td><td>Maldives Luxury 5D</td><td>Dec 5, 2024</td><td>INR 3,20,000</td><td><span class="badge badge-danger">Cancelled</span></td></tr>
-            </table>
-          </div>
+          <div class="chart-card" style="margin-bottom:22px"><h3>Revenue Analytics (INR Lakhs)</h3><canvas id="revenueChart"></canvas></div>
+          <div class="table-card"><h3>Recent Bookings</h3><div class="table-wrap"><table>
+            <tr><th>Booking ID</th><th>Customer</th><th>Package</th><th>Date</th><th>Amount</th><th>Status</th></tr>
+            <tr><td>AFBO-3842</td><td>Priya Sharma</td><td>Bali Bliss 5D</td><td>Dec 15, 2024</td><td>INR 90,000</td><td><span class="badge badge-success">Confirmed</span></td></tr>
+            <tr><td>AFBO-3841</td><td>Rahul Verma</td><td>Paris Romance 7D</td><td>Dec 12, 2024</td><td>INR 2,40,000</td><td><span class="badge badge-success">Confirmed</span></td></tr>
+            <tr><td>AFBO-3840</td><td>Anjali Singh</td><td>Santorini Dream 6D</td><td>Dec 10, 2024</td><td>INR 1,90,000</td><td><span class="badge badge-warning">Pending</span></td></tr>
+            <tr><td>AFBO-3839</td><td>Vikram Nair</td><td>Japan Explorer 8D</td><td>Dec 8, 2024</td><td>INR 2,20,000</td><td><span class="badge badge-success">Confirmed</span></td></tr>
+            <tr><td>AFBO-3838</td><td>Meera Patel</td><td>Maldives Luxury 5D</td><td>Dec 5, 2024</td><td>INR 3,20,000</td><td><span class="badge badge-danger">Cancelled</span></td></tr>
+          </table></div></div>
         </div>
 
-        <!-- BOOKINGS TAB -->
+        <!-- BOOKINGS -->
         <div id="atab-bookings" style="display:none">
-          <div class="metric-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="metric-grid">
             <div class="metric-card"><div class="m-label">Total</div><div class="m-value">3,842</div></div>
             <div class="metric-card"><div class="m-label">Confirmed</div><div class="m-value" style="color:#27ae60">3,241</div></div>
             <div class="metric-card"><div class="m-label">Pending</div><div class="m-value" style="color:#e67e22">418</div></div>
             <div class="metric-card"><div class="m-label">Cancelled</div><div class="m-value" style="color:#e74c3c">183</div></div>
           </div>
           <div class="table-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
               <h3>All Bookings</h3>
-              <input type="text" placeholder="Search bookings..." style="padding:8px 12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:13px;width:220px">
+              <input type="text" placeholder="Search bookings..." style="padding:8px 12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:13px;width:min(220px,100%)">
             </div>
-            <table>
-              <tr><th>Booking ID</th><th>Customer</th><th>Package</th><th>Travel Date</th><th>Travelers</th><th>Amount</th><th>Status</th><th>Action</th></tr>
-              <tr><td>AFBO-3842</td><td>Priya Sharma</td><td>Bali Bliss</td><td>Dec 15</td><td>2</td><td>INR 90K</td><td><span class="badge badge-success">Confirmed</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Booking details viewed')">View</button></td></tr>
-              <tr><td>AFBO-3841</td><td>Rahul Verma</td><td>Paris Romance</td><td>Dec 12</td><td>2</td><td>INR 2.4L</td><td><span class="badge badge-success">Confirmed</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Booking details viewed')">View</button></td></tr>
-              <tr><td>AFBO-3840</td><td>Anjali Singh</td><td>Santorini</td><td>Dec 10</td><td>3</td><td>INR 1.9L</td><td><span class="badge badge-warning">Pending</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Booking details viewed')">View</button></td></tr>
-              <tr><td>AFBO-3839</td><td>Vikram Nair</td><td>Japan Explorer</td><td>Dec 8</td><td>2</td><td>INR 2.2L</td><td><span class="badge badge-success">Confirmed</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Booking details viewed')">View</button></td></tr>
-              <tr><td>AFBO-3838</td><td>Meera Patel</td><td>Maldives Luxury</td><td>Dec 5</td><td>4</td><td>INR 3.2L</td><td><span class="badge badge-danger">Cancelled</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Booking details viewed')">View</button></td></tr>
-              <tr><td>AFBO-3837</td><td>Suresh Reddy</td><td>Dubai Gold</td><td>Nov 30</td><td>2</td><td>INR 1.5L</td><td><span class="badge badge-success">Confirmed</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Booking details viewed')">View</button></td></tr>
-            </table>
+            <div class="table-wrap"><table>
+              <tr><th>ID</th><th>Customer</th><th>Package</th><th>Date</th><th>Travelers</th><th>Amount</th><th>Status</th><th>Action</th></tr>
+              <tr><td>AFBO-3842</td><td>Priya Sharma</td><td>Bali Bliss</td><td>Dec 15</td><td>2</td><td>INR 90K</td><td><span class="badge badge-success">Confirmed</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Booking viewed')">View</button></td></tr>
+              <tr><td>AFBO-3841</td><td>Rahul Verma</td><td>Paris Romance</td><td>Dec 12</td><td>2</td><td>INR 2.4L</td><td><span class="badge badge-success">Confirmed</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Booking viewed')">View</button></td></tr>
+              <tr><td>AFBO-3840</td><td>Anjali Singh</td><td>Santorini</td><td>Dec 10</td><td>3</td><td>INR 1.9L</td><td><span class="badge badge-warning">Pending</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Booking viewed')">View</button></td></tr>
+              <tr><td>AFBO-3839</td><td>Vikram Nair</td><td>Japan Explorer</td><td>Dec 8</td><td>2</td><td>INR 2.2L</td><td><span class="badge badge-success">Confirmed</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Booking viewed')">View</button></td></tr>
+              <tr><td>AFBO-3838</td><td>Meera Patel</td><td>Maldives Luxury</td><td>Dec 5</td><td>4</td><td>INR 3.2L</td><td><span class="badge badge-danger">Cancelled</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Booking viewed')">View</button></td></tr>
+            </table></div>
           </div>
         </div>
 
-        <!-- PACKAGES TAB -->
+        <!-- PACKAGES -->
         <div id="atab-packages" style="display:none">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
-            <div><div class="m-label" style="font-size:14px">48 Active Packages</div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px">
+            <span style="font-size:14px;font-weight:600;color:var(--text2)">48 Active Packages</span>
             <button class="btn btn-primary" onclick="showToast('Add Package form opened (demo)')">Add New Package</button>
           </div>
-          <div class="table-card">
-            <table>
-              <tr><th>Package</th><th>Destination</th><th>Duration</th><th>Price/Person</th><th>Bookings</th><th>Status</th><th>Actions</th></tr>
-              <tr><td><strong>Bali Bliss Retreat</strong></td><td>Bali, Indonesia</td><td>5D/4N</td><td>INR 45,000</td><td>312</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Edit form opened')">Edit</button></td></tr>
-              <tr><td><strong>Paris Romance</strong></td><td>Paris, France</td><td>7D/6N</td><td>INR 1,20,000</td><td>248</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Edit form opened')">Edit</button></td></tr>
-              <tr><td><strong>Santorini Dream</strong></td><td>Santorini, Greece</td><td>6D/5N</td><td>INR 95,000</td><td>186</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Edit form opened')">Edit</button></td></tr>
-              <tr><td><strong>Japan Explorer</strong></td><td>Kyoto, Japan</td><td>8D/7N</td><td>INR 1,10,000</td><td>203</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Edit form opened')">Edit</button></td></tr>
-              <tr><td><strong>Maldives Luxury</strong></td><td>Maldives</td><td>5D/4N</td><td>INR 1,60,000</td><td>142</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Edit form opened')">Edit</button></td></tr>
-              <tr><td><strong>Dubai Gold</strong></td><td>Dubai, UAE</td><td>6D/5N</td><td>INR 75,000</td><td>175</td><td><span class="badge badge-warning">Review</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Edit form opened')">Edit</button></td></tr>
-            </table>
-          </div>
+          <div class="table-card"><div class="table-wrap"><table>
+            <tr><th>Package</th><th>Destination</th><th>Duration</th><th>Price/Person</th><th>Bookings</th><th>Status</th><th>Actions</th></tr>
+            <tr><td><strong>Bali Bliss Retreat</strong></td><td>Bali, Indonesia</td><td>5D/4N</td><td>INR 45,000</td><td>312</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Edit opened')">Edit</button></td></tr>
+            <tr><td><strong>Paris Romance</strong></td><td>Paris, France</td><td>7D/6N</td><td>INR 1,20,000</td><td>248</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Edit opened')">Edit</button></td></tr>
+            <tr><td><strong>Santorini Dream</strong></td><td>Santorini, Greece</td><td>6D/5N</td><td>INR 95,000</td><td>186</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Edit opened')">Edit</button></td></tr>
+            <tr><td><strong>Japan Explorer</strong></td><td>Kyoto, Japan</td><td>8D/7N</td><td>INR 1,10,000</td><td>203</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Edit opened')">Edit</button></td></tr>
+            <tr><td><strong>Maldives Luxury</strong></td><td>Maldives</td><td>5D/4N</td><td>INR 1,60,000</td><td>142</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Edit opened')">Edit</button></td></tr>
+            <tr><td><strong>Dubai Gold</strong></td><td>Dubai, UAE</td><td>6D/5N</td><td>INR 75,000</td><td>175</td><td><span class="badge badge-warning">Review</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Edit opened')">Edit</button></td></tr>
+          </table></div></div>
         </div>
 
-        <!-- CUSTOMERS TAB -->
+        <!-- CUSTOMERS -->
         <div id="atab-customers" style="display:none">
           <div class="metric-grid">
             <div class="metric-card"><div class="m-label">Total Customers</div><div class="m-value">12,640</div><div class="m-change up">+8.7% this month</div></div>
@@ -979,19 +883,17 @@ tr:last-child td{border-bottom:none}
             <div class="metric-card"><div class="m-label">Repeat Customers</div><div class="m-value">4,218</div><div class="m-change up">33.4% retention</div></div>
             <div class="metric-card"><div class="m-label">Avg. Bookings/User</div><div class="m-value">2.4</div></div>
           </div>
-          <div class="table-card">
-            <table>
-              <tr><th>Customer</th><th>Email</th><th>Phone</th><th>City</th><th>Bookings</th><th>Total Spent</th><th>Status</th></tr>
-              <tr><td><strong>Priya Sharma</strong></td><td>priya@email.com</td><td>+91 98100 00001</td><td>Mumbai</td><td>4</td><td>INR 3.6L</td><td><span class="badge badge-success">Active</span></td></tr>
-              <tr><td><strong>Rahul Kumar</strong></td><td>user@123</td><td>+91 98765 43210</td><td>Delhi</td><td>3</td><td>INR 2.7L</td><td><span class="badge badge-success">Active</span></td></tr>
-              <tr><td><strong>Anjali Singh</strong></td><td>anjali@email.com</td><td>+91 99000 12345</td><td>Bangalore</td><td>2</td><td>INR 2.1L</td><td><span class="badge badge-success">Active</span></td></tr>
-              <tr><td><strong>Vikram Nair</strong></td><td>vikram@email.com</td><td>+91 98700 54321</td><td>Chennai</td><td>5</td><td>INR 5.2L</td><td><span class="badge badge-info">Premium</span></td></tr>
-              <tr><td><strong>Meera Patel</strong></td><td>meera@email.com</td><td>+91 97000 67890</td><td>Ahmedabad</td><td>1</td><td>INR 1.6L</td><td><span class="badge badge-warning">Inactive</span></td></tr>
-            </table>
-          </div>
+          <div class="table-card"><div class="table-wrap"><table>
+            <tr><th>Customer</th><th>Email</th><th>Phone</th><th>City</th><th>Bookings</th><th>Total Spent</th><th>Status</th></tr>
+            <tr><td><strong>Priya Sharma</strong></td><td>priya@email.com</td><td>+91 98100 00001</td><td>Mumbai</td><td>4</td><td>INR 3.6L</td><td><span class="badge badge-success">Active</span></td></tr>
+            <tr><td><strong>Rahul Kumar</strong></td><td>user@123</td><td>+91 98765 43210</td><td>Delhi</td><td>3</td><td>INR 2.7L</td><td><span class="badge badge-success">Active</span></td></tr>
+            <tr><td><strong>Anjali Singh</strong></td><td>anjali@email.com</td><td>+91 99000 12345</td><td>Bangalore</td><td>2</td><td>INR 2.1L</td><td><span class="badge badge-success">Active</span></td></tr>
+            <tr><td><strong>Vikram Nair</strong></td><td>vikram@email.com</td><td>+91 98700 54321</td><td>Chennai</td><td>5</td><td>INR 5.2L</td><td><span class="badge badge-info">Premium</span></td></tr>
+            <tr><td><strong>Meera Patel</strong></td><td>meera@email.com</td><td>+91 97000 67890</td><td>Ahmedabad</td><td>1</td><td>INR 1.6L</td><td><span class="badge badge-warning">Inactive</span></td></tr>
+          </table></div></div>
         </div>
 
-        <!-- ANALYTICS TAB -->
+        <!-- ANALYTICS -->
         <div id="atab-analytics" style="display:none">
           <div class="metric-grid">
             <div class="metric-card"><div class="m-label">YTD Revenue</div><div class="m-value">INR 4.2Cr</div><div class="m-change up">+18.3% YoY</div></div>
@@ -1000,36 +902,33 @@ tr:last-child td{border-bottom:none}
             <div class="metric-card"><div class="m-label">Customer Growth</div><div class="m-value">+8.7%</div><div class="m-change up">MoM growth</div></div>
           </div>
           <div class="chart-grid">
-            <div class="chart-card"><h3>Customer Growth (Monthly)</h3><canvas id="growthChart" height="120"></canvas></div>
-            <div class="chart-card"><h3>Revenue by Package Type</h3><canvas id="pkgTypeChart" height="200"></canvas></div>
+            <div class="chart-card"><h3>Customer Growth (Monthly)</h3><canvas id="growthChart"></canvas></div>
+            <div class="chart-card"><h3>Revenue by Package Type</h3><canvas id="pkgTypeChart"></canvas></div>
           </div>
-          <div class="chart-card" style="margin-bottom:24px"><h3>Year-over-Year Comparison</h3><canvas id="yoyChart" height="90"></canvas></div>
+          <div class="chart-card" style="margin-bottom:22px"><h3>Year-over-Year Comparison</h3><canvas id="yoyChart"></canvas></div>
         </div>
 
-        <!-- REPORTS TAB -->
+        <!-- REPORTS -->
         <div id="atab-reports" style="display:none">
-          <div class="table-card">
-            <h3>Available Reports</h3>
-            <table>
-              <tr><th>Report Name</th><th>Period</th><th>Generated</th><th>Status</th><th>Action</th></tr>
-              <tr><td>Monthly Revenue Summary</td><td>November 2024</td><td>Dec 1, 2024</td><td><span class="badge badge-success">Ready</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Report downloaded (demo)')">Download</button></td></tr>
-              <tr><td>Booking Analytics Q4</td><td>Q4 2024</td><td>Dec 1, 2024</td><td><span class="badge badge-success">Ready</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Report downloaded (demo)')">Download</button></td></tr>
-              <tr><td>Customer Acquisition</td><td>2024 YTD</td><td>Dec 1, 2024</td><td><span class="badge badge-success">Ready</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Report downloaded (demo)')">Download</button></td></tr>
-              <tr><td>Top Destinations Report</td><td>2024</td><td>Nov 30, 2024</td><td><span class="badge badge-success">Ready</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Report downloaded (demo)')">Download</button></td></tr>
-              <tr><td>Annual Revenue Report</td><td>2024</td><td>Pending</td><td><span class="badge badge-warning">Pending</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Report is being generated')">Generate</button></td></tr>
-            </table>
-          </div>
+          <div class="table-card"><h3>Available Reports</h3><div class="table-wrap"><table>
+            <tr><th>Report Name</th><th>Period</th><th>Generated</th><th>Status</th><th>Action</th></tr>
+            <tr><td>Monthly Revenue Summary</td><td>November 2024</td><td>Dec 1, 2024</td><td><span class="badge badge-success">Ready</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Downloaded!')">Download</button></td></tr>
+            <tr><td>Booking Analytics Q4</td><td>Q4 2024</td><td>Dec 1, 2024</td><td><span class="badge badge-success">Ready</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Downloaded!')">Download</button></td></tr>
+            <tr><td>Customer Acquisition</td><td>2024 YTD</td><td>Dec 1, 2024</td><td><span class="badge badge-success">Ready</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Downloaded!')">Download</button></td></tr>
+            <tr><td>Top Destinations Report</td><td>2024</td><td>Nov 30, 2024</td><td><span class="badge badge-success">Ready</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Downloaded!')">Download</button></td></tr>
+            <tr><td>Annual Revenue Report</td><td>2024</td><td>Pending</td><td><span class="badge badge-warning">Pending</span></td><td><button class="btn btn-sm btn-outline" onclick="showToast('Generating report...')">Generate</button></td></tr>
+          </table></div></div>
         </div>
 
-        <!-- SETTINGS TAB -->
+        <!-- SETTINGS -->
         <div id="atab-settings" style="display:none">
-          <div style="background:var(--white);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow);max-width:600px">
-            <h3 style="font-size:18px;font-weight:700;margin-bottom:24px">Platform Settings</h3>
-            <div style="margin-bottom:20px"><label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px">Platform Name</label><input style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px" value="Affobe Travel Platform"></div>
-            <div style="margin-bottom:20px"><label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px">Admin Email</label><input style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px" value="Admin@123"></div>
-            <div style="margin-bottom:20px"><label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px">Currency</label><select style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px"><option>INR - Indian Rupee</option><option>USD - US Dollar</option><option>EUR - Euro</option></select></div>
-            <div style="margin-bottom:24px"><label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px">Booking Commission (%)</label><input style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px" value="12"></div>
-            <button class="btn btn-primary" onclick="showToast('Settings saved successfully!')">Save Settings</button>
+          <div style="background:var(--white);border-radius:var(--radius);padding:clamp(18px,3vw,28px);box-shadow:var(--shadow);max-width:560px">
+            <h3 style="font-size:17px;font-weight:700;margin-bottom:20px">Platform Settings</h3>
+            <div style="margin-bottom:16px"><label style="font-size:13px;font-weight:600;display:block;margin-bottom:5px">Platform Name</label><input class="field-input" value="Affobe Travel Platform"></div>
+            <div style="margin-bottom:16px"><label style="font-size:13px;font-weight:600;display:block;margin-bottom:5px">Admin Email</label><input class="field-input" value="Admin@123"></div>
+            <div style="margin-bottom:16px"><label style="font-size:13px;font-weight:600;display:block;margin-bottom:5px">Currency</label><select class="field-input"><option>INR - Indian Rupee</option><option>USD - US Dollar</option><option>EUR - Euro</option></select></div>
+            <div style="margin-bottom:22px"><label style="font-size:13px;font-weight:600;display:block;margin-bottom:5px">Booking Commission (%)</label><input class="field-input" value="12"></div>
+            <button class="btn btn-primary" onclick="showToast('Settings saved!')">Save Settings</button>
           </div>
         </div>
       </div>
@@ -1041,80 +940,31 @@ tr:last-child td{border-bottom:none}
 <div class="toast" id="toast"></div>
 
 <script>
-// ==================== DATA ====================
+// ============ DATA ============
 const packages=[
   {id:1,title:"Bali Bliss Retreat",dest:"Bali, Indonesia",dur:"5 Days / 4 Nights",price:"INR 45,000",priceNum:45000,tag:"Beach",cat:"beach",img:"https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80",rating:"4.9 (312 reviews)",desc:"Experience the mystical beauty of Bali with our hand-crafted 5-day itinerary. From ancient temples to pristine beaches, this package covers the very best of the Island of the Gods. Enjoy luxury villas, traditional Balinese spa treatments, and guided tours through lush rice terraces.",
-  itinerary:[
-    {d:"Day 1",t:"Arrival & Beach Welcome",txt:"Arrive at Ngurah Rai International Airport. Transfer to your luxury villa in Seminyak. Evening sunset dinner at a beachfront restaurant."},
-    {d:"Day 2",t:"Temple Trails & Ubud",txt:"Morning visit to Tanah Lot sea temple. Drive through rice terraces to Ubud. Explore Monkey Forest and artisan markets. Traditional Kecak dance show."},
-    {d:"Day 3",t:"Spa & Volcano",txt:"Sunrise trek to Mount Batur. Afternoon luxury spa session. Evening cooking class with a local Balinese family."},
-    {d:"Day 4",t:"Island Hopping",txt:"Day trip to Nusa Penida. Snorkeling with manta rays at Crystal Bay. Visit the famous Kelingking Beach viewpoint."},
-    {d:"Day 5",t:"Leisure & Departure",txt:"Free morning for shopping in Seminyak. Transfer to airport for departure. Fond farewell!"}
-  ],
-  inc:["Return flights","4-night luxury villa","Daily breakfast & 2 dinners","All transfers & transport","Licensed English-speaking guide","Temple entrance fees","Nusa Penida day trip"],
-  excl:["Travel insurance","Personal expenses","Lunch & extra meals","Tips & gratuities"],
+  itinerary:[{d:"Day 1",t:"Arrival & Beach Welcome",txt:"Arrive at Ngurah Rai International Airport. Transfer to your luxury villa in Seminyak. Evening sunset dinner at a beachfront restaurant."},{d:"Day 2",t:"Temple Trails & Ubud",txt:"Morning visit to Tanah Lot sea temple. Drive through rice terraces to Ubud. Explore Monkey Forest and artisan markets."},{d:"Day 3",t:"Spa & Volcano",txt:"Sunrise trek to Mount Batur. Afternoon luxury spa session. Evening cooking class with a local Balinese family."},{d:"Day 4",t:"Island Hopping",txt:"Day trip to Nusa Penida. Snorkeling with manta rays at Crystal Bay. Visit the famous Kelingking Beach viewpoint."},{d:"Day 5",t:"Leisure & Departure",txt:"Free morning for shopping. Transfer to airport for departure."}],
+  inc:["Return flights","4-night luxury villa","Daily breakfast & 2 dinners","All transfers","Licensed guide","Temple entrance fees","Nusa Penida day trip"],excl:["Travel insurance","Personal expenses","Lunch & extra meals","Tips & gratuities"],
   gallery:["https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=400&q=80","https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=400&q=80","https://images.unsplash.com/photo-1604849329207-7fc88e4c8012?w=400&q=80","https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80","https://images.unsplash.com/photo-1551918120-9739cb430c6d?w=400&q=80","https://images.unsplash.com/photo-1573079255742-44024ce6b0cf?w=400&q=80"]},
-  {id:2,title:"Paris Romance Package",dest:"Paris, France",dur:"7 Days / 6 Nights",price:"INR 1,20,000",priceNum:120000,tag:"Culture",cat:"culture",img:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80",rating:"4.8 (248 reviews)",desc:"Fall in love with the City of Lights on our exclusive 7-day Paris Romance Package. Stroll along the Seine, visit world-class museums, dine at Michelin-starred restaurants, and create memories that will last a lifetime.",
-  itinerary:[
-    {d:"Day 1",t:"Arrival in Paris",txt:"Arrive at Charles de Gaulle Airport. Check in to your 4-star hotel near the Champs-Elysees. Evening Seine river cruise with dinner."},
-    {d:"Day 2",t:"Eiffel Tower & Montmartre",txt:"Morning visit to the Eiffel Tower. Afternoon walk through Montmartre. Visit Sacre-Coeur Basilica. Evening cabaret show at Moulin Rouge."},
-    {d:"Day 3",t:"The Louvre & Tuileries",txt:"Full day at the Louvre Museum. Afternoon stroll through Tuileries Garden. Visit Place de la Concorde."},
-    {d:"Day 4",t:"Versailles Day Trip",txt:"Full-day excursion to Palace of Versailles. Explore the grand palace halls and stunning gardens. Return to Paris for dinner."},
-    {d:"Day 5",t:"Musee d'Orsay & Latin Quarter",txt:"Morning at Musee d'Orsay. Afternoon exploring the Latin Quarter and Notre-Dame Cathedral. Evening cooking class with a French chef."},
-    {d:"Day 6",t:"Shopping & Free Time",txt:"Morning at Galeries Lafayette. Afternoon free to explore at your own pace. Farewell dinner at a classic French brasserie."},
-    {d:"Day 7",t:"Departure",txt:"Leisurely morning. Check out and transfer to the airport for your return flight."}
-  ],
-  inc:["Return flights","6-night 4-star hotel","Daily breakfast","Seine dinner cruise","Versailles day trip","Museum passes","Airport transfers"],
-  excl:["Lunches & dinners (except stated)","Travel insurance","Personal shopping","Gratuities"],
+  {id:2,title:"Paris Romance Package",dest:"Paris, France",dur:"7 Days / 6 Nights",price:"INR 1,20,000",priceNum:120000,tag:"Culture",cat:"culture",img:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80",rating:"4.8 (248 reviews)",desc:"Fall in love with the City of Lights on our exclusive 7-day Paris Romance Package. Stroll along the Seine, visit world-class museums, dine at fine restaurants, and create memories that will last a lifetime.",
+  itinerary:[{d:"Day 1",t:"Arrival in Paris",txt:"Arrive at Charles de Gaulle Airport. Check in to your 4-star hotel near Champs-Elysees. Evening Seine river cruise with dinner."},{d:"Day 2",t:"Eiffel Tower & Montmartre",txt:"Morning visit to the Eiffel Tower. Afternoon walk through Montmartre. Evening cabaret show."},{d:"Day 3",t:"The Louvre & Tuileries",txt:"Full day at the Louvre Museum. Afternoon stroll through Tuileries Garden."},{d:"Day 4",t:"Versailles Day Trip",txt:"Full-day excursion to Palace of Versailles. Explore the grand palace halls and stunning gardens."},{d:"Day 5",t:"Musee d'Orsay & Latin Quarter",txt:"Morning at Musee d'Orsay. Afternoon exploring the Latin Quarter and Notre-Dame Cathedral."},{d:"Day 6",t:"Shopping & Free Time",txt:"Morning at Galeries Lafayette. Farewell dinner at a classic French brasserie."},{d:"Day 7",t:"Departure",txt:"Leisurely morning. Transfer to the airport for return flight."}],
+  inc:["Return flights","6-night 4-star hotel","Daily breakfast","Seine dinner cruise","Versailles day trip","Museum passes","Airport transfers"],excl:["Lunches & dinners (except stated)","Travel insurance","Personal shopping","Gratuities"],
   gallery:["https://images.unsplash.com/photo-1499856871958-5b9357976b82?w=400&q=80","https://images.unsplash.com/photo-1571863533956-01c88e79957e?w=400&q=80","https://images.unsplash.com/photo-1520939817895-060bdaf4fe1b?w=400&q=80","https://images.unsplash.com/photo-1543349689-9a4d426bee8e?w=400&q=80","https://images.unsplash.com/photo-1533929736458-ca588d08c8be?w=400&q=80","https://images.unsplash.com/photo-1578681994506-b8f463449011?w=400&q=80"]},
   {id:3,title:"Santorini Dream Escape",dest:"Santorini, Greece",dur:"6 Days / 5 Nights",price:"INR 95,000",priceNum:95000,tag:"Luxury",cat:"luxury",img:"https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=800&q=80",rating:"4.9 (186 reviews)",desc:"Experience the iconic blue-domed churches, volcanic beaches, and legendary Aegean sunsets of Santorini. This 6-day luxury escape combines world-class hospitality with the timeless beauty of the Cyclades.",
-  itinerary:[
-    {d:"Day 1",t:"Arrival in Santorini",txt:"Fly into Santorini Airport. Transfer to your cliffside hotel in Oia. Welcome drink with sunset views."},
-    {d:"Day 2",t:"Oia & Fira Exploration",txt:"Morning walk through the white-washed streets of Oia. Afternoon cable car down to Fira port. Evening sunset at Oia Castle."},
-    {d:"Day 3",t:"Volcano & Hot Springs",txt:"Morning boat trip to the volcanic island. Swim in the natural hot springs. Afternoon wine tasting at a traditional winery."},
-    {d:"Day 4",t:"Black & Red Beaches",txt:"Visit Perissa Black Sand Beach and Red Beach. Snorkeling excursion. Traditional Greek meze dinner."},
-    {d:"Day 5",t:"Akrotiri & Pyrgos",txt:"Tour the ancient ruins of Akrotiri. Hike to Pyrgos village for panoramic views. Sunset cocktails at a rooftop bar."},
-    {d:"Day 6",t:"Leisure & Departure",txt:"Relaxed morning at your hotel pool. Transfer to airport for return journey."}
-  ],
-  inc:["Return flights","5-night cliffside hotel","Daily breakfast & 1 dinner","Volcano boat trip","Wine tasting tour","Airport transfers","Local guide"],
-  excl:["Lunches","Travel insurance","Personal expenses","Cable car tickets (optional)"],
+  itinerary:[{d:"Day 1",t:"Arrival in Santorini",txt:"Fly into Santorini Airport. Transfer to your cliffside hotel in Oia. Welcome drink with sunset views."},{d:"Day 2",t:"Oia & Fira Exploration",txt:"Morning walk through white-washed streets of Oia. Afternoon cable car down to Fira port."},{d:"Day 3",t:"Volcano & Hot Springs",txt:"Morning boat trip to the volcanic island. Swim in the natural hot springs. Afternoon wine tasting."},{d:"Day 4",t:"Black & Red Beaches",txt:"Visit Perissa Black Sand Beach and Red Beach. Snorkeling excursion. Traditional Greek meze dinner."},{d:"Day 5",t:"Akrotiri & Pyrgos",txt:"Tour the ancient ruins of Akrotiri. Hike to Pyrgos village for panoramic views."},{d:"Day 6",t:"Leisure & Departure",txt:"Relaxed morning at your hotel pool. Transfer to airport for return journey."}],
+  inc:["Return flights","5-night cliffside hotel","Daily breakfast & 1 dinner","Volcano boat trip","Wine tasting tour","Airport transfers","Local guide"],excl:["Lunches","Travel insurance","Personal expenses","Cable car tickets"],
   gallery:["https://images.unsplash.com/photo-1507501336603-6e31db2be093?w=400&q=80","https://images.unsplash.com/photo-1530841377377-3ff06c0ca713?w=400&q=80","https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=400&q=80","https://images.unsplash.com/photo-1597009730082-f7cf7e62e0e1?w=400&q=80","https://images.unsplash.com/photo-1596395463986-a26e456dcd59?w=400&q=80","https://images.unsplash.com/photo-1572211050929-5b43c9e26dc7?w=400&q=80"]},
   {id:4,title:"Japan Cultural Explorer",dest:"Kyoto, Japan",dur:"8 Days / 7 Nights",price:"INR 1,10,000",priceNum:110000,tag:"Culture",cat:"culture",img:"https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=800&q=80",rating:"4.9 (203 reviews)",desc:"Immerse yourself in the fascinating blend of ancient tradition and modern innovation that defines Japan. From Kyoto's thousand temples to Tokyo's neon-lit streets, this 8-day journey covers the essence of Japan.",
-  itinerary:[
-    {d:"Day 1",t:"Tokyo Arrival",txt:"Land at Narita Airport. Transfer to hotel in Shinjuku. Evening walk through vibrant Shinjuku district."},
-    {d:"Day 2",t:"Tokyo Exploration",txt:"Visit Senso-ji Temple in Asakusa. Explore Akihabara electronics district. Shibuya crossing at night."},
-    {d:"Day 3",t:"Mt. Fuji Day Trip",txt:"Full-day excursion to Mt. Fuji. Visit Fuji Five Lakes. Return to Tokyo for evening."},
-    {d:"Day 4",t:"Bullet Train to Kyoto",txt:"Morning Shinkansen to Kyoto. Check in and afternoon stroll through Gion geisha district. Traditional kaiseki dinner."},
-    {d:"Day 5",t:"Kyoto's Temples",txt:"Fushimi Inari shrine at sunrise. Kinkaku-ji Golden Pavilion. Arashiyama bamboo grove and monkey park."},
-    {d:"Day 6",t:"Nara Day Trip",txt:"Visit Todai-ji Temple with giant Buddha. Feed the sacred deer in Nara Park. Return to Kyoto for farewell dinner."},
-    {d:"Day 7",t:"Osaka & Free Time",txt:"Day trip to Osaka. Explore Dotonbori food street. Osaka Castle. Shop at Shinsaibashi."},
-    {d:"Day 8",t:"Departure",txt:"Transfer to Osaka KIX Airport for return flight."}
-  ],
-  inc:["Return flights","7-night hotels (mix of business & ryokan)","Daily breakfast","Bullet train pass","Mt. Fuji day trip","Nara day trip","Airport transfers"],
-  excl:["Meals (except breakfast)","Travel insurance","Shopping","Temple entrance fees"],
+  itinerary:[{d:"Day 1",t:"Tokyo Arrival",txt:"Land at Narita Airport. Transfer to hotel in Shinjuku. Evening walk through vibrant Shinjuku district."},{d:"Day 2",t:"Tokyo Exploration",txt:"Visit Senso-ji Temple in Asakusa. Explore Akihabara. Shibuya crossing at night."},{d:"Day 3",t:"Mt. Fuji Day Trip",txt:"Full-day excursion to Mt. Fuji. Visit Fuji Five Lakes."},{d:"Day 4",t:"Bullet Train to Kyoto",txt:"Morning Shinkansen to Kyoto. Afternoon stroll through Gion geisha district."},{d:"Day 5",t:"Kyoto's Temples",txt:"Fushimi Inari shrine at sunrise. Kinkaku-ji Golden Pavilion. Arashiyama bamboo grove."},{d:"Day 6",t:"Nara Day Trip",txt:"Visit Todai-ji Temple. Feed the sacred deer in Nara Park."},{d:"Day 7",t:"Osaka & Free Time",txt:"Day trip to Osaka. Explore Dotonbori food street. Osaka Castle."},{d:"Day 8",t:"Departure",txt:"Transfer to Osaka KIX Airport for return flight."}],
+  inc:["Return flights","7-night hotels","Daily breakfast","Bullet train pass","Mt. Fuji day trip","Nara day trip","Airport transfers"],excl:["Meals (except breakfast)","Travel insurance","Shopping","Temple entrance fees"],
   gallery:["https://images.unsplash.com/photo-1492571350019-22de08371fd3?w=400&q=80","https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=400&q=80","https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?w=400&q=80","https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?w=400&q=80","https://images.unsplash.com/photo-1526481280693-3bfa7568e0f3?w=400&q=80","https://images.unsplash.com/photo-1480796927426-f609979314bd?w=400&q=80"]},
   {id:5,title:"Maldives Luxury Overwater",dest:"Maldives",dur:"5 Days / 4 Nights",price:"INR 1,60,000",priceNum:160000,tag:"Luxury",cat:"luxury",img:"https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=800&q=80",rating:"5.0 (142 reviews)",desc:"Live out your tropical dream in an overwater villa in the Maldives. Crystal-clear lagoons, pristine coral reefs, and unparalleled luxury await you in this Indian Ocean paradise.",
-  itinerary:[
-    {d:"Day 1",t:"Arrival & Seaplane Transfer",txt:"Arrive at Male International Airport. Scenic seaplane transfer to your luxury island resort. Welcome ceremony and villa check-in."},
-    {d:"Day 2",t:"Reef Snorkeling",txt:"Morning guided snorkeling tour on the house reef. Encounter sea turtles and colourful reef fish. Afternoon sunset dolphin cruise."},
-    {d:"Day 3",t:"Scuba & Spa",txt:"Intro scuba diving session with a certified instructor. Afternoon couple's spa treatment. Stargazing dinner on the sandbank."},
-    {d:"Day 4",t:"Island Hopping",txt:"Visit a local Maldivian island. Tour a fishing village. Snorkeling at a different reef. Water sports afternoon."},
-    {d:"Day 5",t:"Leisure & Departure",txt:"Final sunrise from your overwater deck. Check out. Seaplane transfer back to Male for departure."}
-  ],
-  inc:["Return flights to Male","4-night overwater villa","All meals (full board)","Seaplane transfers","Dolphin cruise","Snorkeling equipment","Non-motorized water sports"],
-  excl:["Scuba diving (charged separately)","Motorized water sports","Spa treatments (1 complimentary included)","Alcoholic beverages"],
+  itinerary:[{d:"Day 1",t:"Arrival & Seaplane Transfer",txt:"Arrive at Male Airport. Scenic seaplane transfer to your luxury island resort."},{d:"Day 2",t:"Reef Snorkeling",txt:"Morning guided snorkeling tour. Encounter sea turtles. Afternoon sunset dolphin cruise."},{d:"Day 3",t:"Scuba & Spa",txt:"Intro scuba diving session. Afternoon couple's spa treatment. Stargazing dinner on the sandbank."},{d:"Day 4",t:"Island Hopping",txt:"Visit a local Maldivian island. Snorkeling at a different reef. Water sports afternoon."},{d:"Day 5",t:"Leisure & Departure",txt:"Final sunrise from your overwater deck. Seaplane transfer back to Male."}],
+  inc:["Return flights to Male","4-night overwater villa","All meals (full board)","Seaplane transfers","Dolphin cruise","Snorkeling equipment","Non-motorized water sports"],excl:["Scuba diving (charged separately)","Motorized water sports","Alcoholic beverages"],
   gallery:["https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=400&q=80","https://images.unsplash.com/photo-1512100356356-de1b84283e18?w=400&q=80","https://images.unsplash.com/photo-1503022932596-500b9e19b0f3?w=400&q=80","https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&q=80","https://images.unsplash.com/photo-1540202404-d0c7fe46a087?w=400&q=80","https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=400&q=80"]},
-  {id:6,title:"Dubai Gold & Glamour",dest:"Dubai, UAE",dur:"6 Days / 5 Nights",price:"INR 75,000",priceNum:75000,tag:"Adventure",cat:"adventure",img:"https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80",rating:"4.7 (175 reviews)",desc:"Experience the future in the desert. Dubai blends record-breaking architecture with ancient Bedouin heritage for an unmissable travel experience. Shop in the world's largest mall, ski on indoor slopes, and sleep under the stars on a desert safari.",
-  itinerary:[
-    {d:"Day 1",t:"Dubai Arrival",txt:"Arrive at Dubai International Airport. Check in to your 5-star hotel. Evening at the Dubai Fountain show by Burj Khalifa."},
-    {d:"Day 2",t:"City Tour",txt:"Visit Burj Khalifa observation deck. Dubai Mall shopping. Gold and Spice Souks. Abra ride across Dubai Creek."},
-    {d:"Day 3",t:"Desert Safari",txt:"Morning free. Afternoon desert safari with dune bashing, camel riding, and henna. Bedouin camp dinner under the stars."},
-    {d:"Day 4",t:"Palm Jumeirah",txt:"Visit Atlantis Aquaventure Waterpark. Evening at Palm's boardwalk. Dinner with panoramic views at Nobu."},
-    {d:"Day 5",t:"Abu Dhabi Day Trip",txt:"Visit the grand Sheikh Zayed Mosque. Louvre Abu Dhabi. Ferrari World option. Return to Dubai."},
-    {d:"Day 6",t:"Shopping & Departure",txt:"Final shopping at Duty Free. Transfer to airport for return flight."}
-  ],
-  inc:["Return flights","5-night 5-star hotel","Daily breakfast","Desert safari with dinner","Burj Khalifa tickets","Abu Dhabi day trip","Airport transfers"],
-  excl:["Waterpark tickets","Meals (except stated)","Visa fees","Personal shopping"],
+  {id:6,title:"Dubai Gold & Glamour",dest:"Dubai, UAE",dur:"6 Days / 5 Nights",price:"INR 75,000",priceNum:75000,tag:"Adventure",cat:"adventure",img:"https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80",rating:"4.7 (175 reviews)",desc:"Experience the future in the desert. Dubai blends record-breaking architecture with ancient Bedouin heritage. Shop in the world's largest mall, and sleep under the stars on a desert safari.",
+  itinerary:[{d:"Day 1",t:"Dubai Arrival",txt:"Arrive at Dubai International Airport. Evening at the Dubai Fountain show by Burj Khalifa."},{d:"Day 2",t:"City Tour",txt:"Visit Burj Khalifa observation deck. Dubai Mall. Gold and Spice Souks."},{d:"Day 3",t:"Desert Safari",txt:"Afternoon desert safari with dune bashing, camel riding, and henna. Bedouin camp dinner."},{d:"Day 4",t:"Palm Jumeirah",txt:"Visit Atlantis Aquaventure Waterpark. Evening at Palm's boardwalk."},{d:"Day 5",t:"Abu Dhabi Day Trip",txt:"Visit Sheikh Zayed Mosque. Louvre Abu Dhabi. Return to Dubai."},{d:"Day 6",t:"Shopping & Departure",txt:"Final shopping at Duty Free. Transfer to airport."}],
+  inc:["Return flights","5-night 5-star hotel","Daily breakfast","Desert safari with dinner","Burj Khalifa tickets","Abu Dhabi day trip","Airport transfers"],excl:["Waterpark tickets","Meals (except stated)","Visa fees","Personal shopping"],
   gallery:["https://images.unsplash.com/photo-1518684079-3c830dcef090?w=400&q=80","https://images.unsplash.com/photo-1548783300-a35d21afb1e3?w=400&q=80","https://images.unsplash.com/photo-1506187538745-41ead2e61c61?w=400&q=80","https://images.unsplash.com/photo-1587985064135-0366536eab42?w=400&q=80","https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&q=80","https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&q=80"]}
 ];
 
@@ -1131,18 +981,18 @@ const destinations=[
 
 let currentPkg=null,currentStep=1,loggedInUser=false,savedPackages=[],userBookings=[];
 
-// ==================== RENDER FUNCTIONS ====================
-function renderPkgCard(p,onclick){
-  return `<div class="card" onclick="${onclick}">
+// ============ RENDER ============
+function renderPkgCard(p){
+  return `<div class="card" onclick="openPkg(${p.id})">
     <div class="card-img-wrap"><img class="card-img" src="${p.img}" alt="${p.title}" loading="lazy"><div class="card-badge">${p.tag}</div></div>
     <div class="card-body">
       <div class="card-title">${p.title}</div>
       <div class="card-meta"><span>${p.dest}</span><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
-        <div><span style="font-size:13px;color:var(--text3)">${p.dur}</span></div>
+        <span style="font-size:12px;color:var(--text3)">${p.dur}</span>
         <div class="price">${p.price}<span>/person</span></div>
       </div>
-      <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center;margin-top:14px" onclick="event.stopPropagation();openPkg(${p.id})">View Details</button>
+      <button class="btn btn-primary btn-sm btn-full" style="margin-top:12px" onclick="event.stopPropagation();openPkg(${p.id})">View Details</button>
     </div>
   </div>`;
 }
@@ -1151,21 +1001,23 @@ function renderDestCard(d){
   return `<div class="dest-card" onclick="nav('packages')"><img src="${d.img}" alt="${d.name}" loading="lazy"><div class="dest-overlay"></div><div class="dest-info"><h3>${d.name}</h3><p>${d.pkgs} packages | From ${d.from}</p></div></div>`;
 }
 
-// ==================== NAVIGATION ====================
+// ============ NAVIGATION ============
 function nav(page){
+  closeMobileMenu();
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   const el=document.getElementById('page-'+page);
   if(el)el.classList.add('active');
-  window.scrollTo(0,0);
-  const hideNavPages=['adminDash','login','adminLogin'];
-  const mainNav=document.getElementById('mainNav');
-  mainNav.style.display=hideNavPages.includes(page)?'none':'flex';
+  window.scrollTo({top:0,behavior:'smooth'});
+  const hideNav=['adminDash','login','adminLogin'];
+  document.getElementById('mainNav').style.display=hideNav.includes(page)?'none':'flex';
   if(page==='packages')renderPackages(packages);
-  if(page==='destinations')renderDestinations();
-  if(page==='home'){renderHomePkgs();renderHomePkgs();}
+  if(page==='destinations'){document.getElementById('destGrid').innerHTML=destinations.map(renderDestCard).join('');}
+  if(page==='home'){document.getElementById('homePkgGrid').innerHTML=packages.slice(0,3).map(renderPkgCard).join('');document.getElementById('homeDestGrid').innerHTML=destinations.slice(0,4).map(renderDestCard).join('');}
   if(page==='userDash')renderUserDash();
   if(page==='adminDash')setTimeout(renderAdminCharts,300);
+  checkMobileLayout(page);
 }
+function mNav(p){closeMobileMenu();nav(p);}
 
 function openPkg(id){
   currentPkg=packages.find(p=>p.id===id);
@@ -1178,66 +1030,80 @@ function openPkg(id){
   document.getElementById('pkgDetailPrice').textContent=currentPkg.price;
   document.getElementById('pkgDetailDesc').textContent=currentPkg.desc;
   document.getElementById('stickyPrice').textContent=currentPkg.price;
-  document.getElementById('pkgDetailItinerary').innerHTML=currentPkg.itinerary.map((d,i)=>`<div class="itinerary-day" data-day="${i+1}"><h4>${d.d}: ${d.t}</h4><p style="font-size:14px;color:var(--text2)">${d.txt}</p></div>`).join('');
+  document.getElementById('pkgDetailItinerary').innerHTML=currentPkg.itinerary.map((d,i)=>`<div class="itinerary-day" data-day="${i+1}"><h4>${d.d}: ${d.t}</h4><p style="font-size:13px;color:var(--text2);line-height:1.7">${d.txt}</p></div>`).join('');
   document.getElementById('pkgInc').innerHTML=currentPkg.inc.map(x=>`<li>${x}</li>`).join('');
   document.getElementById('pkgExcl').innerHTML=currentPkg.excl.map(x=>`<li>${x}</li>`).join('');
   document.getElementById('pkgGallery').innerHTML=currentPkg.gallery.map(u=>`<img src="${u}" alt="" loading="lazy">`).join('');
   nav('pkgDetail');
 }
 
-function filterPkgs(cat){
+function filterPkgs(cat,btn){
   const filtered=cat==='all'?packages:packages.filter(p=>p.cat===cat);
   renderPackages(filtered);
-  document.querySelectorAll('#page-packages .btn').forEach(b=>{b.className='btn btn-outline btn-sm';});
-  event.target.className='btn btn-primary btn-sm';
+  document.querySelectorAll('#filterBtns .btn').forEach(b=>{b.className='btn btn-outline btn-sm';});
+  if(btn)btn.className='btn btn-primary btn-sm';
 }
 
-function renderPackages(pkgs){
-  document.getElementById('pkgGrid').innerHTML=pkgs.map(p=>renderPkgCard(p,`openPkg(${p.id})`)).join('');
+function renderPackages(pkgs){document.getElementById('pkgGrid').innerHTML=pkgs.map(renderPkgCard).join('');}
+
+// ============ MOBILE MENU ============
+function toggleMobileMenu(){
+  const hb=document.getElementById('hamburger'),mm=document.getElementById('mobileMenu');
+  hb.classList.toggle('open');mm.classList.toggle('open');
 }
-function renderDestinations(){
-  document.getElementById('destGrid').innerHTML=destinations.map(renderDestCard).join('');
-}
-function renderHomePkgs(){
-  document.getElementById('homePkgGrid').innerHTML=packages.slice(0,3).map(p=>renderPkgCard(p,`openPkg(${p.id})`)).join('');
+function closeMobileMenu(){
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobileMenu').classList.remove('open');
 }
 
-// ==================== AUTH ====================
+// ============ AUTH ============
 function loginUser(){
   const id=document.getElementById('userId').value.trim();
   const pw=document.getElementById('userPass').value.trim();
+  document.getElementById('userIdErr').style.display='none';
   if(id==='user@123'&&pw==='userdemo'){
     loggedInUser=true;
     document.getElementById('loginBtn').style.display='none';
+    document.getElementById('mLoginBtn').style.display='none';
     document.getElementById('userBtn').style.display='flex';
-    showToast('Welcome back, Rahul Kumar!');
-    nav('home');
-  } else {
-    document.getElementById('userIdErr').style.display='block';
-  }
+    document.getElementById('mUserBtn').style.display='block';
+    showToast('Welcome back, Rahul Kumar!');nav('home');
+  } else {document.getElementById('userIdErr').style.display='block';}
 }
 function loginAdmin(){
   const em=document.getElementById('adminEmail').value.trim();
   const pw=document.getElementById('adminPass').value.trim();
-  if(em==='Admin@123'&&pw==='admindemo'){
-    showToast('Welcome, Admin!');
-    nav('adminDash');
-  } else {
-    document.getElementById('adminErr').style.display='block';
-  }
+  document.getElementById('adminErr').style.display='none';
+  if(em==='Admin@123'&&pw==='admindemo'){showToast('Welcome, Admin!');nav('adminDash');}
+  else{document.getElementById('adminErr').style.display='block';}
 }
-function logoutUser(){loggedInUser=false;document.getElementById('loginBtn').style.display='';document.getElementById('userBtn').style.display='none';nav('home');}
+function logoutUser(){
+  loggedInUser=false;
+  document.getElementById('loginBtn').style.display='';
+  document.getElementById('mLoginBtn').style.display='';
+  document.getElementById('userBtn').style.display='none';
+  document.getElementById('mUserBtn').style.display='none';
+  nav('home');showToast('Signed out successfully.');
+}
 function logoutAdmin(){nav('home');}
 
-// ==================== BOOKING FLOW ====================
+// ============ ADMIN SIDEBAR (mobile) ============
+function openSidebar(){
+  document.getElementById('adminSidebar').classList.add('open');
+  document.getElementById('sidebarOverlay').classList.add('open');
+  document.getElementById('adminSidebar').querySelector('.sidebar-close').style.display='block';
+}
+function closeSidebar(){
+  document.getElementById('adminSidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('open');
+}
+
+// ============ BOOKING ============
 function startBooking(){
-  if(!loggedInUser){showToast('Please login to book. Redirecting...');setTimeout(()=>nav('login'),1200);return;}
+  if(!loggedInUser){showToast('Please login to book a package.');setTimeout(()=>nav('login'),1200);return;}
   document.getElementById('bookingPkgName').textContent=currentPkg.title;
   currentStep=1;updateSteps(1);
-  document.getElementById('bookingStep1').style.display='';
-  document.getElementById('bookingStep2').style.display='none';
-  document.getElementById('bookingStep3').style.display='none';
-  document.getElementById('bookingStep4').style.display='none';
+  ['bookingStep1','bookingStep2','bookingStep3','bookingStep4'].forEach((id,i)=>{document.getElementById(id).style.display=i===0?'':'none';});
   nav('booking');
 }
 function nextStep(n){
@@ -1245,44 +1111,29 @@ function nextStep(n){
   currentStep=n;
   document.getElementById('bookingStep'+n).style.display='';
   updateSteps(n);
+  window.scrollTo({top:0,behavior:'smooth'});
   if(n===2)buildTravelerForms();
   if(n===3)buildReview();
   if(n===4)buildPaymentSummary();
 }
-function updateSteps(active){
-  for(let i=1;i<=4;i++){
-    const el=document.getElementById('s'+i);
-    el.className='step-item'+(i<active?' done':i===active?' active':'');
-  }
-}
+function updateSteps(a){for(let i=1;i<=4;i++){const el=document.getElementById('s'+i);el.className='step-item'+(i<a?' done':i===a?' active':'');}}
 function buildTravelerForms(){
   const n=parseInt(document.getElementById('numTravelers').value)||2;
   let html='';
   for(let i=1;i<=n;i++){
-    html+=`<div style="background:var(--primary-light);border-radius:var(--radius-sm);padding:16px;margin-bottom:12px"><p style="font-weight:600;margin-bottom:12px;color:var(--primary)">Traveler ${i}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><input placeholder="First Name" style="padding:10px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px"><input placeholder="Last Name" style="padding:10px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px"><input placeholder="Passport No." style="padding:10px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px"><input placeholder="Date of Birth" type="date" style="padding:10px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px"></div></div>`;
+    html+=`<div style="background:var(--primary-light);border-radius:var(--radius-sm);padding:14px;margin-bottom:12px"><p style="font-weight:600;margin-bottom:10px;color:var(--primary);font-size:14px">Traveler ${i}</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px"><input class="field-input" placeholder="First Name"><input class="field-input" placeholder="Last Name"><input class="field-input" placeholder="Passport No."><input type="date" class="field-input"></div></div>`;
   }
   document.getElementById('travelerForms').innerHTML=html;
 }
 function buildReview(){
   const n=parseInt(document.getElementById('numTravelers').value)||2;
   const total=(currentPkg.priceNum*n).toLocaleString('en-IN');
-  document.getElementById('reviewSummary').innerHTML=`
-    <h4>${currentPkg.title}</h4>
-    <div class="pkg-row"><span>Package</span><span>${currentPkg.title}</span></div>
-    <div class="pkg-row"><span>Destination</span><span>${currentPkg.dest}</span></div>
-    <div class="pkg-row"><span>Duration</span><span>${currentPkg.dur}</span></div>
-    <div class="pkg-row"><span>Travelers</span><span>${n} person(s)</span></div>
-    <div class="pkg-row"><span>Price/Person</span><span>${currentPkg.price}</span></div>
-    <div class="pkg-row total"><span>Total Amount</span><span>INR ${total}</span></div>`;
+  document.getElementById('reviewSummary').innerHTML=`<h4>${currentPkg.title}</h4><div class="pkg-row"><span>Package</span><span>${currentPkg.title}</span></div><div class="pkg-row"><span>Destination</span><span>${currentPkg.dest}</span></div><div class="pkg-row"><span>Duration</span><span>${currentPkg.dur}</span></div><div class="pkg-row"><span>Travelers</span><span>${n}</span></div><div class="pkg-row"><span>Price / Person</span><span>${currentPkg.price}</span></div><div class="pkg-row total"><span>Total</span><span>INR ${total}</span></div>`;
 }
 function buildPaymentSummary(){
   const n=parseInt(document.getElementById('numTravelers').value)||2;
-  const total=(currentPkg.priceNum*n).toLocaleString('en-IN');
-  document.getElementById('paymentSummary').innerHTML=`
-    <h4>Payment Summary</h4>
-    <div class="pkg-row"><span>Package Total</span><span>INR ${total}</span></div>
-    <div class="pkg-row"><span>Taxes & Fees (12%)</span><span>INR ${Math.round(currentPkg.priceNum*n*0.12).toLocaleString('en-IN')}</span></div>
-    <div class="pkg-row total"><span>Grand Total</span><span>INR ${Math.round(currentPkg.priceNum*n*1.12).toLocaleString('en-IN')}</span></div>`;
+  const sub=currentPkg.priceNum*n,tax=Math.round(sub*0.12),total=sub+tax;
+  document.getElementById('paymentSummary').innerHTML=`<h4>Payment Summary</h4><div class="pkg-row"><span>Package Total</span><span>INR ${sub.toLocaleString('en-IN')}</span></div><div class="pkg-row"><span>Taxes & Fees (12%)</span><span>INR ${tax.toLocaleString('en-IN')}</span></div><div class="pkg-row total"><span>Grand Total</span><span>INR ${total.toLocaleString('en-IN')}</span></div>`;
 }
 function selectPay(el){document.querySelectorAll('.payment-opt').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');}
 function confirmBooking(){
@@ -1290,124 +1141,106 @@ function confirmBooking(){
   document.getElementById('bookingId').textContent=bid;
   const n=parseInt(document.getElementById('numTravelers').value)||2;
   const total=Math.round(currentPkg.priceNum*n*1.12).toLocaleString('en-IN');
-  document.getElementById('confirmDetails').innerHTML=`
-    <div class="confirm-detail-row"><span>Package</span><strong>${currentPkg.title}</strong></div>
-    <div class="confirm-detail-row"><span>Destination</span><strong>${currentPkg.dest}</strong></div>
-    <div class="confirm-detail-row"><span>Duration</span><strong>${currentPkg.dur}</strong></div>
-    <div class="confirm-detail-row"><span>Travelers</span><strong>${n} person(s)</strong></div>
-    <div class="confirm-detail-row"><span>Amount Paid</span><strong>INR ${total}</strong></div>
-    <div class="confirm-detail-row"><span>Status</span><strong style="color:var(--primary)">Confirmed</strong></div>`;
+  document.getElementById('confirmDetails').innerHTML=`<div class="confirm-detail-row"><span>Package</span><strong>${currentPkg.title}</strong></div><div class="confirm-detail-row"><span>Destination</span><strong>${currentPkg.dest}</strong></div><div class="confirm-detail-row"><span>Duration</span><strong>${currentPkg.dur}</strong></div><div class="confirm-detail-row"><span>Travelers</span><strong>${n}</strong></div><div class="confirm-detail-row"><span>Amount Paid</span><strong>INR ${total}</strong></div><div class="confirm-detail-row"><span>Status</span><strong style="color:var(--primary)">Confirmed</strong></div>`;
   userBookings.unshift({id:bid,pkg:currentPkg.title,dest:currentPkg.dest,dur:currentPkg.dur,travelers:n,total:'INR '+total,img:currentPkg.img,status:'Confirmed'});
   nav('confirmation');
 }
+function savePackage(){if(!savedPackages.find(p=>p.id===currentPkg.id))savedPackages.push(currentPkg);showToast('Package saved to your wishlist!');}
 
-// ==================== USER DASHBOARD ====================
+// ============ USER DASHBOARD ============
+function checkMobileLayout(page){
+  if(page==='userDash'){
+    const isMobile=window.innerWidth<=1024;
+    const sidebar=document.getElementById('userSidebarEl');
+    const tabs=document.getElementById('userMobileTabs');
+    if(sidebar)sidebar.style.display=isMobile?'none':'block';
+    if(tabs)tabs.style.display=isMobile?'block':'none';
+  }
+}
+window.addEventListener('resize',()=>{
+  const activePage=document.querySelector('.page.active');
+  if(activePage&&activePage.id==='page-userDash')checkMobileLayout('userDash');
+});
+
 function renderUserDash(){
+  checkMobileLayout('userDash');
   renderUserBookings();renderUpcoming();renderSaved();renderNotifs();
 }
 function renderUserBookings(){
-  const bList=document.getElementById('userBookingsList');
-  const allBookings=[
-    {id:'AFBO-3241',pkg:'Bali Bliss Retreat',dest:'Bali, Indonesia',dur:'5 Days / 4 Nights',travelers:2,total:'INR 1,07,100',img:'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=200&q=80',status:'Completed'},
-    {id:'AFBO-3540',pkg:'Santorini Dream',dest:'Santorini, Greece',dur:'6 Days / 5 Nights',travelers:2,total:'INR 2,12,800',img:'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=200&q=80',status:'Confirmed'},
-    ...userBookings
-  ];
-  bList.innerHTML=allBookings.map(b=>`
-    <div class="trip-card">
-      <img src="${b.img}" alt="${b.pkg}">
-      <div class="trip-info" style="flex:1">
-        <h4>${b.pkg}</h4>
-        <p>${b.dest} | ${b.dur} | ${b.travelers} traveler(s)</p>
-        <p style="font-weight:600;color:var(--primary)">${b.total}</p>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
-        <span class="badge ${b.status==='Confirmed'?'badge-success':b.status==='Completed'?'badge-info':'badge-warning'}">${b.status}</span>
-        <span style="font-size:12px;color:var(--text3)">${b.id}</span>
-        <button class="btn btn-outline btn-sm" onclick="showToast('Voucher downloaded!')">Download</button>
-      </div>
-    </div>`).join('');
+  const all=[{id:'AFBO-3241',pkg:'Bali Bliss Retreat',dest:'Bali, Indonesia',dur:'5 Days / 4 Nights',travelers:2,total:'INR 1,07,100',img:'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=200&q=80',status:'Completed'},{id:'AFBO-3540',pkg:'Santorini Dream',dest:'Santorini, Greece',dur:'6 Days / 5 Nights',travelers:2,total:'INR 2,12,800',img:'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=200&q=80',status:'Confirmed'},...userBookings];
+  document.getElementById('userBookingsList').innerHTML=all.map(b=>`<div class="trip-card"><img src="${b.img}" alt="${b.pkg}"><div class="trip-info" style="flex:1"><h4>${b.pkg}</h4><p>${b.dest} | ${b.dur}</p><p style="font-weight:600;color:var(--primary);font-size:13px">${b.total}</p></div><div style="display:flex;flex-direction:column;gap:7px;align-items:flex-end;flex-shrink:0"><span class="badge ${b.status==='Confirmed'?'badge-success':b.status==='Completed'?'badge-info':'badge-warning'}">${b.status}</span><span style="font-size:11px;color:var(--text3)">${b.id}</span><button class="btn btn-outline btn-sm" onclick="showToast('Voucher downloaded!')">Download</button></div></div>`).join('');
 }
 function renderUpcoming(){
-  document.getElementById('upcomingList').innerHTML=`
-    <div class="trip-card"><img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=200&q=80" alt="Santorini"><div class="trip-info" style="flex:1"><h4>Santorini Dream Escape</h4><p>Santorini, Greece | Departs Jan 15, 2025</p><p style="font-size:12px;color:var(--primary);font-weight:600">31 days to departure</p></div><button class="btn btn-outline btn-sm" onclick="showToast('Itinerary viewed!')">View Itinerary</button></div>`;
+  document.getElementById('upcomingList').innerHTML=`<div class="trip-card"><img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=200&q=80" alt="Santorini"><div class="trip-info" style="flex:1"><h4>Santorini Dream Escape</h4><p>Santorini, Greece | Departs Jan 15, 2025</p><p style="font-size:12px;color:var(--primary);font-weight:600">31 days to departure</p></div><button class="btn btn-outline btn-sm" onclick="showToast('Itinerary viewed!')">View Itinerary</button></div>`;
 }
 function renderSaved(){
-  const saved=packages.slice(0,2).concat(savedPackages.slice(0,2));
-  document.getElementById('savedList').innerHTML=saved.map(p=>renderPkgCard(p,`openPkg(${p.id})`)).join('');
+  const s=[...packages.slice(0,2),...savedPackages].slice(0,4);
+  document.getElementById('savedList').innerHTML=s.length?s.map(renderPkgCard).join(''):'<p style="color:var(--text3);font-size:14px">No saved packages yet. Browse packages and save your favorites!</p>';
 }
 function renderNotifs(){
-  const notifs=[
-    {msg:"Your Santorini booking is confirmed! Voucher sent to email.",time:"2 hrs ago",type:"success"},
-    {msg:"Price drop alert: Bali packages now from INR 42,000.",time:"1 day ago",type:"info"},
-    {msg:"Your review for Bali trip was published.",time:"3 days ago",type:"info"},
-    {msg:"Flash sale: 15% off Japan packages this weekend only!",time:"5 days ago",type:"warning"}
-  ];
-  document.getElementById('notifsList').innerHTML=notifs.map(n=>`
-    <div style="background:var(--white);border-radius:var(--radius-sm);padding:16px;margin-bottom:10px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:flex-start">
-      <div style="width:10px;height:10px;border-radius:50%;background:${n.type==='success'?'#27ae60':n.type==='warning'?'#e67e22':'#2980b9'};margin-top:4px;flex-shrink:0"></div>
-      <div style="flex:1"><p style="font-size:14px">${n.msg}</p><p style="font-size:12px;color:var(--text3);margin-top:4px">${n.time}</p></div>
-    </div>`).join('');
+  const notifs=[{msg:"Your Santorini booking is confirmed! Voucher sent to email.",time:"2 hrs ago",type:"success"},{msg:"Price drop alert: Bali packages now from INR 42,000.",time:"1 day ago",type:"info"},{msg:"Your review for Bali trip was published.",time:"3 days ago",type:"info"},{msg:"Flash sale: 15% off Japan packages this weekend only!",time:"5 days ago",type:"warning"}];
+  document.getElementById('notifsList').innerHTML=notifs.map(n=>`<div style="background:var(--white);border-radius:var(--radius-sm);padding:14px;margin-bottom:10px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:flex-start"><div style="width:9px;height:9px;border-radius:50%;background:${n.type==='success'?'#27ae60':n.type==='warning'?'#e67e22':'#2980b9'};margin-top:4px;flex-shrink:0"></div><div><p style="font-size:14px;line-height:1.5">${n.msg}</p><p style="font-size:12px;color:var(--text3);margin-top:3px">${n.time}</p></div></div>`).join('');
 }
 function showUserTab(tab,el){
-  document.querySelectorAll('.user-nav-link').forEach(x=>x.classList.remove('active'));
-  if(el)el.classList.add('active');
+  if(el&&el.tagName==='BUTTON'){document.querySelectorAll('#userMobileTabs .btn').forEach(b=>{b.className='btn btn-outline btn-sm';});el.className='btn btn-primary btn-sm';}
+  else if(el){document.querySelectorAll('.user-nav-link').forEach(x=>x.classList.remove('active'));el.classList.add('active');}
   document.querySelectorAll('[id^="utab-"]').forEach(x=>x.style.display='none');
   document.getElementById('utab-'+tab).style.display='';
   if(tab==='bookings')renderUserBookings();
+  if(tab==='saved')renderSaved();
 }
-function savePackage(){savedPackages.push(currentPkg);showToast('Package saved to your wishlist!');}
 
-// ==================== ADMIN TABS ====================
+// ============ ADMIN CHARTS ============
 let chartsRendered=false;
 function showAdminTab(tab,el){
   document.querySelectorAll('.sidebar-link').forEach(x=>x.classList.remove('active'));
   if(el)el.classList.add('active');
   document.querySelectorAll('[id^="atab-"]').forEach(x=>x.style.display='none');
   document.getElementById('atab-'+tab).style.display='';
-  const titles={overview:'Dashboard Overview',bookings:'Booking Management',packages:'Package Management',customers:'Customer Database',analytics:'Analytics',reports:'Reports',settings:'Settings'};
+  const titles={overview:'Dashboard Overview',bookings:'Booking Management',packages:'Package Management',customers:'Customer Database',analytics:'Analytics & Reports',reports:'Reports',settings:'Settings'};
   document.getElementById('adminTabTitle').textContent=titles[tab]||'Dashboard';
   if(tab==='analytics')setTimeout(renderAnalyticsCharts,200);
-  if(tab==='overview'&&!chartsRendered)setTimeout(renderAdminCharts,200);
+  closeSidebar();
 }
-
 function renderAdminCharts(){
   if(chartsRendered)return;chartsRendered=true;
   const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  const bookData=[180,210,290,320,280,350,410,390,460,520,480,550];
-  const ctx1=document.getElementById('bookingChart');
-  if(ctx1)new Chart(ctx1,{type:'bar',data:{labels:months,datasets:[{label:'Bookings',data:bookData,backgroundColor:'rgba(26,107,94,0.7)',borderRadius:6}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'rgba(0,0,0,0.05)'}}}}});
-  const ctx2=document.getElementById('destChart');
-  if(ctx2)new Chart(ctx2,{type:'doughnut',data:{labels:['Bali','Paris','Santorini','Japan','Maldives','Dubai'],datasets:[{data:[22,18,15,17,12,16],backgroundColor:['#1a6b5e','#27ae60','#e8a020','#2980b9','#8e44ad','#e74c3c']}]},options:{responsive:true,plugins:{legend:{position:'bottom',labels:{font:{size:11}}}}}});
-  const ctx3=document.getElementById('revenueChart');
-  if(ctx3)new Chart(ctx3,{type:'line',data:{labels:months,datasets:[{label:'Revenue (INR Lakhs)',data:[28,34,41,38,45,52,58,54,62,70,66,78],borderColor:'#1a6b5e',backgroundColor:'rgba(26,107,94,0.08)',tension:0.4,fill:true,pointBackgroundColor:'#1a6b5e',pointRadius:4}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:false,grid:{color:'rgba(0,0,0,0.05)'}}}}});
+  const c1=document.getElementById('bookingChart');
+  if(c1)new Chart(c1,{type:'bar',data:{labels:months,datasets:[{label:'Bookings',data:[180,210,290,320,280,350,410,390,460,520,480,550],backgroundColor:'rgba(26,107,94,0.72)',borderRadius:5}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'rgba(0,0,0,0.04)'}}}}});
+  const c2=document.getElementById('destChart');
+  if(c2)new Chart(c2,{type:'doughnut',data:{labels:['Bali','Paris','Santorini','Japan','Maldives','Dubai'],datasets:[{data:[22,18,15,17,12,16],backgroundColor:['#1a6b5e','#27ae60','#e8a020','#2980b9','#8e44ad','#e74c3c']}]},options:{responsive:true,plugins:{legend:{position:'bottom',labels:{font:{size:11},padding:8}}}}});
+  const c3=document.getElementById('revenueChart');
+  if(c3)new Chart(c3,{type:'line',data:{labels:months,datasets:[{label:'Revenue (INR Lakhs)',data:[28,34,41,38,45,52,58,54,62,70,66,78],borderColor:'#1a6b5e',backgroundColor:'rgba(26,107,94,0.08)',tension:0.4,fill:true,pointBackgroundColor:'#1a6b5e',pointRadius:3}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:false,grid:{color:'rgba(0,0,0,0.04)'}}}}});
 }
 function renderAnalyticsCharts(){
   const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const g=document.getElementById('growthChart');
   if(g&&!g.dataset.done){g.dataset.done='1';new Chart(g,{type:'line',data:{labels:months,datasets:[{label:'New Customers',data:[620,710,840,780,920,1050,1180,1100,1240,1380,1320,1500],borderColor:'#2980b9',backgroundColor:'rgba(41,128,185,0.08)',tension:0.4,fill:true,pointRadius:3}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:false}}}});}
   const p=document.getElementById('pkgTypeChart');
-  if(p&&!p.dataset.done){p.dataset.done='1';new Chart(p,{type:'pie',data:{labels:['Beach','Culture','Luxury','Adventure'],datasets:[{data:[28,24,30,18],backgroundColor:['#1a6b5e','#e8a020','#8e44ad','#e74c3c']}]},options:{responsive:true,plugins:{legend:{position:'bottom'}}}});}
+  if(p&&!p.dataset.done){p.dataset.done='1';new Chart(p,{type:'pie',data:{labels:['Beach','Culture','Luxury','Adventure'],datasets:[{data:[28,24,30,18],backgroundColor:['#1a6b5e','#e8a020','#8e44ad','#e74c3c']}]},options:{responsive:true,plugins:{legend:{position:'bottom',labels:{font:{size:11}}}}}});}
   const y=document.getElementById('yoyChart');
-  if(y&&!y.dataset.done){y.dataset.done='1';new Chart(y,{type:'bar',data:{labels:months,datasets:[{label:'2023',data:[21,26,32,29,35,40,45,42,50,56,52,60],backgroundColor:'rgba(26,107,94,0.35)',borderRadius:4},{label:'2024',data:[28,34,41,38,45,52,58,54,62,70,66,78],backgroundColor:'rgba(26,107,94,0.8)',borderRadius:4}]},options:{responsive:true,scales:{y:{beginAtZero:false,grid:{color:'rgba(0,0,0,0.05)'}}}}})}
+  if(y&&!y.dataset.done){y.dataset.done='1';new Chart(y,{type:'bar',data:{labels:months,datasets:[{label:'2023',data:[21,26,32,29,35,40,45,42,50,56,52,60],backgroundColor:'rgba(26,107,94,0.3)',borderRadius:4},{label:'2024',data:[28,34,41,38,45,52,58,54,62,70,66,78],backgroundColor:'rgba(26,107,94,0.8)',borderRadius:4}]},options:{responsive:true,scales:{y:{beginAtZero:false,grid:{color:'rgba(0,0,0,0.04)'}}}}})}
 }
 
-// ==================== TOAST ====================
+// ============ TOAST ============
 function showToast(msg){
   const t=document.getElementById('toast');
   t.textContent=msg;t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),3200);
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3200);
 }
 
-// ==================== INIT ====================
+// ============ INIT ============
 document.addEventListener('DOMContentLoaded',()=>{
-  renderHomePkgs();
   nav('home');
-  const today=new Date();
-  const fmt=d=>d.toISOString().split('T')[0];
+  const today=new Date(),fmt=d=>d.toISOString().split('T')[0];
   const dep=new Date(today);dep.setDate(dep.getDate()+30);
   const ret=new Date(dep);ret.setDate(ret.getDate()+7);
-  const d1=document.getElementById('depDate'),d2=document.getElementById('retDate'),pd=document.getElementById('pkgDate');
-  if(d1)d1.value=fmt(dep);if(d2)d2.value=fmt(ret);if(pd)pd.value=fmt(dep);
+  ['depDate','retDate','pkgDate'].forEach((id,i)=>{const el=document.getElementById(id);if(el)el.value=fmt(i===1?ret:dep);});
+  // Close mobile menu on outside click
+  document.addEventListener('click',e=>{
+    const mm=document.getElementById('mobileMenu'),hb=document.getElementById('hamburger');
+    if(mm&&mm.classList.contains('open')&&!mm.contains(e.target)&&!hb.contains(e.target))closeMobileMenu();
+  });
 });
 </script>
 </body>
